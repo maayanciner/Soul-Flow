@@ -1,0 +1,729 @@
+<title>Routines</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: one soft garden column; a sticky date bar, illustrated routine tiles, and a bottom tab bar (Today / Glow data / Ideas). */
+:root{
+  --bg:#F3F6EF; --surface:#FFFFFF; --ink:#24342F; --muted:#5F6F69; --line:#DCE4D8;
+  --accent:#EE5E4A; --accent-soft:#FFE3DC; --accent-ink:#FFFFFF; --paper:#FFFFFF; --ok:#2F8F62;
+  --c-move:#FFCDAA; --c-calm:#BDE1F3; --c-care:#F8C6D8; --c-nourish:#F5E196; --c-learn:#D8CCF6; --c-create:#BDE8D0; --c-connect:#FFBBAD; --c-home:#E3DAC6;
+  --m1:#E5604F; --m2:#EE9D52; --m3:#DEC255; --m4:#6EBF97; --m5:#4FA9D6;
+  --f-display:"Baloo 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --f-body:"Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141D1A; --surface:#1D2925; --ink:#ECF1EA; --muted:#A5B3AD; --line:#31413B;
+  --accent:#FF8670; --accent-soft:#4A2B25; --accent-ink:#1B1210; --paper:#2A3833; --ok:#5CC492;
+  --c-move:#77503A; --c-calm:#2C5A70; --c-care:#764257; --c-nourish:#6A5F2E; --c-learn:#51477A; --c-create:#2D684C; --c-connect:#7A483E; --c-home:#5B5343;
+  --m1:#F07564; --m2:#F2AB67; --m3:#E6CE6A; --m4:#7ED0A7; --m5:#6BBDE6; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141D1A; --surface:#1D2925; --ink:#ECF1EA; --muted:#A5B3AD; --line:#31413B;
+  --accent:#FF8670; --accent-soft:#4A2B25; --accent-ink:#1B1210; --paper:#2A3833; --ok:#5CC492;
+  --c-move:#77503A; --c-calm:#2C5A70; --c-care:#764257; --c-nourish:#6A5F2E; --c-learn:#51477A; --c-create:#2D684C; --c-connect:#7A483E; --c-home:#5B5343;
+  --m1:#F07564; --m2:#F2AB67; --m3:#E6CE6A; --m4:#7ED0A7; --m5:#6BBDE6; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 calc(92px + env(safe-area-inset-bottom, 0px));}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:780px;margin:0 auto}
+.ico{display:block;width:100%;height:100%}
+.ico .fp{fill:var(--paper)} .ico .fi{fill:currentColor} .ico .fa{fill:var(--accent);stroke:var(--accent)}
+
+/* header */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:22px 6px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:6px}
+.brand svg{width:18px;height:18px}
+.hello{font-size:clamp(26px,6vw,36px);font-weight:800;margin-top:2px}
+.sync{font-size:12px;color:var(--muted)}
+
+/* date bar */
+.datebar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding-block:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+.navbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.navbtn svg{width:18px;height:18px}
+.datelabel{font-family:var(--f-display);font-weight:700;font-size:19px;flex:1;min-width:0;text-align:center}
+.datelabel small{display:block;font-family:var(--f-body);font-weight:600;font-size:12px;color:var(--muted);margin-top:-2px}
+.pill{border:0;background:var(--accent-soft);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px}
+
+/* quote */
+.quote{position:relative;background:var(--surface);border-radius:var(--r);padding:18px 18px 14px;margin-top:6px;border:1.5px solid var(--line);overflow:hidden}
+.quote p{font-family:var(--f-hand);font-size:clamp(23px,5.4vw,28px);line-height:1.15;margin:0 0 8px;font-weight:600;position:relative}
+.quote .who{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.quote .who b{color:var(--ink);font-weight:800}
+.quote .mark{position:absolute;right:-6px;top:-30px;font-family:var(--f-display);font-size:150px;line-height:1;color:var(--accent-soft);pointer-events:none}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:800;font-size:13px;padding:4px 0}
+
+/* progress */
+.progress{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:16px}
+.ring{width:84px;height:84px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1}
+.ring .num small{display:block;font-family:var(--f-body);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.cheer h2{font-size:21px}
+.cheer p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+/* mood */
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:16px}
+.panel h3{font-size:17px}
+.panel .sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mood{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 2px 6px;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.mood svg{width:30px;height:30px}
+.mood[aria-pressed="true"]{border-color:var(--mc);background:var(--surface);color:var(--ink);box-shadow:0 0 0 2px var(--mc) inset}
+textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical;min-height:52px}
+
+/* filters + grid */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{margin-top:22px}
+.cat-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.cat-h h3{font-size:18px}
+.cat-h .dot{width:12px;height:12px;border-radius:50%;background:var(--cc);flex:none;align-self:center}
+.cat-h span{color:var(--muted);font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.card{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;transition:transform .18s ease, background .2s}
+.card.done{background:var(--cc);border-color:transparent}
+.card-main{border:0;background:none;text-align:left;padding:12px 12px 4px;display:flex;flex-direction:column;gap:8px;flex:1;border-radius:var(--r) var(--r) 0 0}
+.blob{width:58px;height:58px;border-radius:42% 58% 55% 45% / 50% 44% 56% 50%;background:var(--cc);padding:9px;color:var(--ink);transition:transform .25s}
+.card.done .blob{background:var(--surface)}
+.card-main:hover .blob{transform:rotate(-6deg) scale(1.05)}
+.name{font-weight:800;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.card-foot{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 8px 8px;gap:6px}
+.wish{border:0;background:none;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--muted);padding:6px;border-radius:10px}
+.wish svg{width:18px;height:18px}
+.wish[aria-pressed="true"]{color:var(--accent)}
+.wish[aria-pressed="true"] path{fill:var(--accent)}
+.tick{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);background:none;display:grid;place-items:center;padding:0}
+.tick svg{width:18px;height:18px;opacity:0}
+.card.done .tick{background:var(--ok);border:2px solid var(--ok);color:#fff}
+.card.done .tick svg{opacity:1}
+.card.pop{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.05) rotate(-1deg)}100%{transform:none}}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:50;animation:fly .8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.empty{color:var(--muted);font-weight:600;padding:18px;text-align:center;border:1.5px dashed var(--line);border-radius:var(--r)}
+
+/* data */
+.seg{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin-top:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.banner{margin-top:14px;background:var(--accent-soft);border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.tile{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile .v{font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12.5px;font-weight:700;color:var(--muted)}
+.tile .h{font-size:12px;color:var(--muted);margin-top:2px}
+.sec{margin-top:26px}
+.sec > h2{font-size:22px}
+.sec > p.sub{color:var(--muted);font-size:13.5px;margin:2px 0 12px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:10px}
+.bar .bi{width:34px;height:34px;border-radius:12px;background:var(--cc);padding:5px}
+.bar .bl{font-weight:700;font-size:13.5px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:var(--accent)}
+.bar .n{font-family:var(--f-display);font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:26px;border-radius:999px;overflow:hidden;gap:3px}
+.stack div{background:var(--cc);min-width:6px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 14px;margin-top:12px;font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--cc);flex:none}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:420px}
+.heat .wd{font-size:11px;font-weight:800;color:var(--muted);text-align:center}
+.heat .d{aspect-ratio:1;max-width:100%;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;background:color-mix(in srgb, var(--accent) var(--p), var(--surface));border:1.5px solid var(--line)}
+.heat .d.out{visibility:hidden}
+.heat .d.today{outline:2px solid var(--ink);outline-offset:1px}
+.heat .d.hi{color:var(--accent-ink)}
+.cols{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px;max-width:420px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.col .c{width:100%;max-width:38px;border-radius:10px 10px 4px 4px;background:var(--c-calm);min-height:4px}
+.col .c.top{background:var(--accent)}
+.col span{font-size:11px;font-weight:800;color:var(--muted)}
+.col b{font-size:12px;font-variant-numeric:tabular-nums}
+.chartbox{overflow-x:auto}
+.insight{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}
+.insight .bi{width:44px;height:44px;border-radius:14px;background:var(--cc);padding:6px}
+.insight .t{font-weight:800}
+.insight .s{font-size:12.5px;color:var(--muted)}
+.insight .up{font-family:var(--f-display);font-weight:800;color:var(--ok);font-size:18px;white-space:nowrap}
+.stackl{display:grid;gap:8px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+/* ideas */
+.idea{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:12px}
+.idea .bi{width:52px;height:52px;border-radius:16px;background:var(--cc);padding:7px}
+.idea .t{font-weight:800;font-size:15px}
+.idea .w{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.form input,.form select{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;min-width:0}
+@media (max-width:520px){.form{grid-template-columns:1fr 1fr}.form input{grid-column:1/-1}}
+.small-list{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;font-weight:700}
+.tag button{border:0;background:var(--bg);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);
+  padding:6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display:flex;justify-content:center;gap:6px}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:1px;padding:6px 18px;border-radius:14px;font-weight:800;font-size:12px;color:var(--muted);min-width:84px}
+.tabs svg{width:24px;height:24px}
+.tabs button[aria-current="page"]{color:var(--ink);background:var(--accent-soft)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:800;font-size:13.5px;z-index:30;max-width:calc(100% - 32px);text-align:center;transition:opacity .25s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg>Routines</div>
+      <h1 class="hello" id="hello">Hello, Maayan</h1>
+    </div>
+    <div class="sync" id="sync">Loading your routines…</div>
+  </header>
+
+  <main id="view-today">
+    <div class="datebar">
+      <button class="navbtn" data-act="day" data-n="-1" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="datelabel" id="datelabel">Today</div>
+      <button class="navbtn" data-act="day" data-n="1" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <section class="quote" id="quote" aria-live="polite"></section>
+    <section class="progress" id="progress"></section>
+    <section class="panel">
+      <h3>How is your nervous system right now?</h3>
+      <p class="sub">One tap. It powers the "what calms you most" insight.</p>
+      <div class="moods" id="moods"></div>
+      <label for="note" class="sub" style="display:block;margin:12px 0 6px">One good thing about this day</label>
+      <textarea id="note" rows="2" placeholder="The tea was perfect. The sea was loud. I laughed with…"></textarea>
+    </section>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </main>
+
+  <main id="view-data" hidden></main>
+  <main id="view-ideas" hidden></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Today</button>
+  <button data-tab="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>Glow data</button>
+  <button data-tab="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Ideas</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- catalog ---------- */
+const CATS = {
+  move:{n:"Move my body"}, calm:{n:"Calm & breathe"}, care:{n:"Pamper & care"}, nourish:{n:"Nourish"},
+  learn:{n:"Learn & grow"}, create:{n:"Create & express"}, connect:{n:"Connect & give"}, home:{n:"Home & space"}
+};
+const BASE = [
+  ["yoga","Yoga","move"],["pilates","Pilates","move"],["movement","Movement","move"],["stretch","Stretches","move"],
+  ["dance","Dancing","move"],["walk","Walk","move"],["nature","Nature walk","move"],["scooter","Ride a scooter","move"],
+  ["meditate","Meditation","calm"],["breath","Self breathwork","calm"],["shlomit","Breath session with Shlomit","calm"],
+  ["music","Listening to music","calm"],["chaya","Psychotherapy with Chaya","calm"],
+  ["heel","Heel soak, scrub, cream & socks","care"],["facemask","Face mask","care"],["bodycream","Body cream","care"],
+  ["facemassage","Face massage","care"],["nofar","Body massage with Nofar","care"],["faceroutine","Face routine: wash, serum, moisturize","care"],
+  ["yuli","Facial with Yuli","care"],
+  ["coffee","Coffee","nourish"],["tea","Herbal tea","nourish"],["medicine","Make natural medicine","nourish"],["carrot","Lunch at Carrot","nourish"],
+  ["podcast","Listen to a podcast","learn"],["study","Study","learn"],["learnnew","Learn something new","learn"],["course","Take a course","learn"],
+  ["workshop","Take a workshop","learn"],["torah","Learn Torah","learn"],["book","Read a book","learn"],
+  ["poems","Write poems","create"],["journal","Journaling","create"],["paint","Paint","create"],["sketch","Sketch","create"],
+  ["recordpod","Record a podcast","create"],["poetryclass","Poetry class","create"],["claude","Use Claude to be creative","create"],
+  ["friend","Meet a friend","connect"],["teachpaint","Give a painting class","connect"],["coaching","Give a nutrition coaching session","connect"],
+  ["organize","Organize a space","home"],["declutter","Get rid of old stuff","home"]
+].map(([id,n,c])=>({id,n,c}));
+const IDEAS = [
+  {id:"hum",n:"Humming or singing",c:"calm",why:"Long hums lengthen your exhale and gently stimulate the vagus nerve."},
+  {id:"cold",n:"Cool water face splash",c:"calm",why:"Cold on the face triggers the dive reflex and slows the heart rate."},
+  {id:"legsup",n:"Legs up the wall",c:"calm",why:"Ten minutes upside-down-ish tells your body it is safe to rest."},
+  {id:"tapping",n:"Butterfly hug or tapping",c:"calm",why:"Crossed-arm tapping is a simple self-soothing tool from trauma therapy."},
+  {id:"sun",n:"Morning sunlight",c:"move",why:"Daylight in the first hour helps set your sleep clock and lifts mood."},
+  {id:"sea",n:"Sea swim or beach walk",c:"move",why:"Salt air, horizon, waves. Your eyes relax when they can look far."},
+  {id:"barefoot",n:"Barefoot on grass or sand",c:"move",why:"A slow, sensory way to come back into your body."},
+  {id:"bath",n:"Epsom salt bath",c:"care",why:"Warm water and magnesium salts, a classic wind-down."},
+  {id:"drybrush",n:"Dry brushing",c:"care",why:"Pairs beautifully with your body cream. Brush toward the heart."},
+  {id:"guasha",n:"Gua sha",c:"care",why:"A face massage tool that fits right next to your face routine."},
+  {id:"cook",n:"Cook a nourishing meal",c:"nourish",why:"Your own nutrition wisdom, served to you for a change."},
+  {id:"gratitude",n:"Modeh Ani & gratitude list",c:"create",why:"Start the day naming what is good. Three lines is enough."},
+  {id:"plants",n:"Tend to plants",c:"home",why:"Watering and pruning is quiet, rhythmic, grounding."},
+  {id:"sunset",n:"Phone-free evening",c:"home",why:"A screen sunset an hour before bed helps the body downshift."},
+  {id:"nap",n:"Rest or a short nap",c:"calm",why:"Rest is a routine too. Twenty minutes counts."},
+  {id:"laugh",n:"Something that makes me laugh",c:"connect",why:"Laughing together is co-regulation at its most fun."}
+];
+const QUOTES = [
+  ["Where you place your attention is where you place your energy.","Joe Dispenza",""],
+  ["If you want a new outcome, you will have to break the habit of being yourself.","Joe Dispenza","Breaking the Habit of Being Yourself"],
+  ["Your personality creates your personal reality.","Joe Dispenza",""],
+  ["To change is to think greater than how you feel.","Joe Dispenza",""],
+  ["Thoughts are the language of the brain, and feelings are the language of the body.","Joe Dispenza",""],
+  ["Every thought we think is creating our future.","Louise Hay",""],
+  ["You have been criticizing yourself for years and it hasn't worked. Try approving of yourself and see what happens.","Louise Hay",""],
+  ["The point of power is always in the present moment.","Louise Hay","You Can Heal Your Life"],
+  ["Loving yourself works miracles in your life.","Louise Hay",""],
+  ["I am in the process of positive change.","Louise Hay","affirmation"],
+  ["In the infinity of life where I am, all is perfect, whole and complete.","Louise Hay",""],
+  ["Keeping the body healthy and whole is part of walking in the ways of God.","Rambam","Hilchot De'ot 4:1, paraphrased"],
+  ["As long as a person exercises and exerts themselves, sickness will not easily come upon them.","Rambam","Hilchot De'ot 4:14, paraphrased"],
+  ["The right path is the middle path.","Rambam","Hilchot De'ot 1:4, paraphrased"],
+  ["When the mood is heavy, lift it with music, a walk in a garden, and beautiful things to look at.","Rambam","Shemonah Perakim ch. 5, paraphrased"],
+  ["Accept the truth from whoever speaks it.","Rambam","Shemonah Perakim, introduction"],
+  ["Teach your tongue to say “I do not know,” and you will progress.","Rambam","attributed"]
+];
+const MOODS = [[1,"Frazzled","--m1"],[2,"Tense","--m2"],[3,"Okay","--m3"],[4,"Calm","--m4"],[5,"Glowing","--m5"]];
+
+/* ---------- little illustrations (48x48) ---------- */
+const I = {
+ yoga:'<circle cx="24" cy="10" r="3.6" class="fp"/><path d="M18 3l6 11 6-11"/><path d="M24 14v16"/><path d="M24 30v12"/><path d="M24 30l-8 2 8 4"/><path d="M14 42h20"/>',
+ pilates:'<path d="M5 39h38"/><circle cx="11" cy="31" r="3.4" class="fp"/><path d="M15 34h16l7-15"/><path d="M19 34l3-6"/><path d="M31 34l4-4"/>',
+ movement:'<circle cx="29" cy="9" r="3.6" class="fp"/><path d="M27 14l-5 12"/><path d="M17 19l7-3 6 6"/><path d="M22 26l7 6-2 9"/><path d="M22 26l-6 6-6-1"/>',
+ stretch:'<circle cx="21" cy="10" r="3.6" class="fp"/><path d="M22 14c1 7 3 13 4 20"/><path d="M23 18c6-7 13-8 16-4"/><path d="M26 34l-7 8M26 34l7 8"/>',
+ dance:'<circle cx="20" cy="10" r="3.6" class="fp"/><path d="M20 14l2 14"/><path d="M11 11l9 7 10-9"/><path d="M22 28l-6 12M22 28l9 9"/><path d="M36 33v-9l6-2v9"/><circle cx="34" cy="33" r="2.4" class="fi"/><circle cx="40" cy="31" r="2.4" class="fi"/>',
+ walk:'<ellipse cx="17" cy="17" rx="5" ry="8" class="fp"/><path d="M14 27h6"/><ellipse cx="31" cy="29" rx="5" ry="8" class="fp"/><path d="M28 39h6"/>',
+ nature:'<path d="M24 41V27"/><circle cx="24" cy="19" r="10" class="fp"/><path d="M24 27l-5-5M24 31l5-5"/><path d="M8 41h32"/><circle cx="39" cy="8" r="3"/>',
+ scooter:'<circle cx="11" cy="37" r="4" class="fp"/><circle cx="37" cy="37" r="4" class="fp"/><path d="M14 35h18l5-2"/><path d="M37 33L33 8"/><path d="M29 8h8"/>',
+ meditate:'<circle cx="24" cy="11" r="4" class="fp"/><path d="M24 16v11"/><path d="M13 27c4-2 7-5 11-5s7 3 11 5"/><path d="M9 35c7-5 23-5 30 0-7 4-23 4-30 0z" class="fp"/><path d="M38 9l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>',
+ breath:'<path d="M6 17h22a5 5 0 1 0-5-5"/><path d="M6 25h31a5 5 0 1 1-5 5"/><path d="M6 33h15"/>',
+ shlomit:'<circle cx="15" cy="15" r="4" class="fp"/><circle cx="33" cy="15" r="4" class="fp"/><path d="M7 38c0-8 4-13 8-13s8 5 8 13"/><path d="M25 38c0-8 4-13 8-13s8 5 8 13"/><path d="M20 6c2-2 6-2 8 0"/>',
+ music:'<path d="M18 34V12l18-4v22"/><circle cx="14" cy="34" r="4" class="fi"/><circle cx="32" cy="30" r="4" class="fi"/><path d="M18 18l18-4"/>',
+ chaya:'<path d="M5 8h22v14H14l-6 5v-5H5z" class="fp"/><path d="M43 21H22v14h12l6 5v-5h3z" class="fp"/><path d="M32 32s-5-3-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 3-5 6-5 6z" class="fa"/><path d="M10 14h12M10 18h7"/>',
+ heel:'<path d="M15 6h13v16l8 6c4 4 1 11-5 11H22c-4 0-7-3-7-7z" class="fp"/><path d="M15 12h13"/><path d="M20 20v1M24 24v1"/><path d="M38 8c-2 3 2 4 0 7M43 10c-2 3 2 4 0 7"/>',
+ facemask:'<ellipse cx="24" cy="25" rx="12" ry="15" class="fp"/><circle cx="19" cy="22" r="3"/><circle cx="29" cy="22" r="3"/><path d="M20 32q4 3 8 0"/><path d="M15 14q9-4 18 0"/>',
+ bodycream:'<rect x="11" y="11" width="26" height="8" rx="3" class="fi"/><path d="M12 19h24v16a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z" class="fp"/><path d="M19 29c2-3 7-3 10 0"/>',
+ facemassage:'<circle cx="24" cy="23" r="11" class="fp"/><path d="M19 21h3M26 21h3"/><path d="M20 27q4 3 8 0"/><path d="M6 33c2-7 6-10 10-10"/><path d="M42 33c-2-7-6-10-10-10"/>',
+ nofar:'<path d="M5 33h38M9 33v7M39 33v7"/><circle cx="10" cy="27" r="3.2" class="fp"/><rect x="14" y="24" width="25" height="7" rx="3.5" class="fp"/><path d="M22 13v7M28 13v7"/><path d="M36 7l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
+ faceroutine:'<rect x="7" y="19" width="10" height="21" rx="3" class="fp"/><rect x="20" y="13" width="9" height="27" rx="3" class="fp"/><path d="M24 13V7h5"/><rect x="32" y="24" width="10" height="16" rx="4" class="fp"/><path d="M32 29h10"/>',
+ yuli:'<circle cx="21" cy="25" r="12" class="fp"/><path d="M16 23q2 2 4 0M23 23q2 2 4 0"/><path d="M17 30q4 3 8 0"/><path d="M38 6l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M40 22l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ coffee:'<path d="M9 20h23v10a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z" class="fp"/><path d="M32 23h3a4 4 0 0 1 0 8h-3"/><path d="M16 7c-2 3 2 5 0 8M24 7c-2 3 2 5 0 8"/><path d="M7 43h28"/>',
+ tea:'<path d="M9 22h24v6a10 10 0 0 1-10 10h-4A10 10 0 0 1 9 28z" class="fp"/><path d="M33 25h2a4 4 0 0 1 0 8h-3"/><path d="M25 22V12"/><rect x="22" y="6" width="7" height="6" rx="1.5" class="fi"/><path d="M7 42h30"/>',
+ medicine:'<path d="M17 19h12v19a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" class="fp"/><path d="M20 13h6v6"/><rect x="19" y="5" width="8" height="8" rx="3.5" class="fi"/><path d="M30 33c6-7 12-5 12-5s-2 8-12 5z"/><path d="M20 28h6"/>',
+ carrot:'<path d="M31 15c-4-3-9-2-12 2L7 41l22-12c4-3 5-9 2-14z" class="fa"/><path d="M31 15l3-10M32 16l9-3M33 14l6-7"/><path d="M17 27l3 2M14 32l3 2M22 22l3 2"/>',
+ podcast:'<path d="M10 30v-4a14 14 0 0 1 28 0v4"/><rect x="7" y="28" width="8" height="12" rx="3" class="fp"/><rect x="33" y="28" width="8" height="12" rx="3" class="fp"/>',
+ study:'<path d="M5 13c6-2 13-2 19 2 6-4 13-4 19-2v24c-6-2-13-2-19 2-6-4-13-4-19-2z" class="fp"/><path d="M24 15v24"/><path d="M10 20h9M10 25h9M29 20h9M29 25h6"/>',
+ learnnew:'<path d="M24 9a10 10 0 0 0-6 18v5h12v-5a10 10 0 0 0-6-18z" class="fp"/><path d="M19 36h10M21 40h6"/><path d="M24 2v3M9 9l2 2M39 9l-2 2M5 21h3M40 21h3"/>',
+ course:'<path d="M3 18l21-9 21 9-21 9z" class="fp"/><path d="M12 22v9c4 4 20 4 24 0v-9"/><path d="M41 20v11"/><circle cx="41" cy="33" r="1.8" class="fi"/>',
+ workshop:'<rect x="7" y="10" width="34" height="31" rx="4" class="fp"/><path d="M7 18h34M16 6v8M32 6v8"/><path d="M24 23l2 4.5 5 .5-3.8 3.3 1.2 4.8-4.4-2.6-4.4 2.6 1.2-4.8L17 28l5-.5z" class="fa"/>',
+ torah:'<rect x="7" y="7" width="7" height="34" rx="3.5" class="fp"/><rect x="34" y="7" width="7" height="34" rx="3.5" class="fp"/><path d="M14 11h20v26H14"/><path d="M18 17h12M18 22h12M18 27h12M18 32h7"/>',
+ book:'<path d="M11 7h24a2 2 0 0 1 2 2v31H13a2 2 0 0 1-2-2z" class="fp"/><path d="M11 37a3 3 0 0 1 3-3h23"/><path d="M28 7v11l-3-2-3 2V7" class="fa"/>',
+ poems:'<path d="M39 6C25 9 15 21 12 38c9-4 21-13 27-32z" class="fp"/><path d="M12 38l14-16"/><path d="M7 43h26"/>',
+ journal:'<rect x="12" y="6" width="26" height="36" rx="3" class="fp"/><path d="M12 12H8M12 20H8M12 28H8M12 36H8"/><path d="M18 15h14M18 21h14M18 27h9"/><path d="M28 37s-3.5-2-3.5-4a1.8 1.8 0 0 1 3.5-.7 1.8 1.8 0 0 1 3.5.7c0 2-3.5 4-3.5 4z" class="fa"/>',
+ paint:'<path d="M34 5l9 9-15 15-9-9z" class="fp"/><path d="M19 20c-6 0-9 4-9 8 0 3-2 6-5 7 7 2 15 0 17-6" class="fa"/>',
+ sketch:'<path d="M9 39l4-10 21-21 6 6-21 21z" class="fp"/><path d="M30 12l6 6"/><path d="M13 29l6 6"/><path d="M27 41c4-2 8 1 12-1"/>',
+ recordpod:'<rect x="18" y="5" width="12" height="21" rx="6" class="fp"/><path d="M12 21a12 12 0 0 0 24 0"/><path d="M24 33v8M17 42h14"/><path d="M18 13h5M18 18h5"/>',
+ poetryclass:'<path d="M5 17c6-2 13-2 19 2 6-4 13-4 19-2v22c-6-2-13-2-19 2-6-4-13-4-19-2z" class="fp"/><path d="M24 19v22"/><path d="M11 25q1-3 3-3M11 30q1-3 3-3M31 25q1-3 3-3M31 30q1-3 3-3"/><path d="M24 12s-4-2.5-4-5a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 2.5-4 5-4 5z" class="fa"/>',
+ claude:'<path d="M24 5l3.5 12.5L40 21l-12.5 3.5L24 37l-3.5-12.5L8 21l12.5-3.5z" class="fp"/><path d="M38 33l1.2 3.8 3.8 1.2-3.8 1.2L38 43l-1.2-3.8-3.8-1.2 3.8-1.2z" class="fa"/>',
+ friend:'<circle cx="17" cy="22" r="10" class="fp"/><circle cx="32" cy="27" r="10" class="fp"/><path d="M13 21h1M20 21h1M28 26h1M35 26h1"/><path d="M14 25q3 3 6 0M29 30q3 3 6 0"/>',
+ teachpaint:'<path d="M24 7C13 7 5 14 5 24s7 15 14 15c3 0 4-3 2-5-1-2 0-5 3-5h7c6 0 11-4 11-9 0-8-8-13-18-13z" class="fp"/><circle cx="15" cy="20" r="2.6" class="fa"/><circle cx="23" cy="15" r="2.6" class="fi"/><circle cx="32" cy="18" r="2.6" class="fa"/><circle cx="14" cy="29" r="2.6" class="fi"/>',
+ coaching:'<path d="M24 15c-4-4-15-3-15 8 0 9 6 18 11 16 2-1 6-1 8 0 5 2 11-7 11-16 0-11-11-12-15-8z" class="fa"/><path d="M24 15c0-4 2-8 6-9"/><path d="M24 11c-3-3-7-3-9-1 3 2 6 2 9 1z"/>',
+ organize:'<path d="M5 41h38M5 25h38"/><rect x="9" y="12" width="11" height="13" rx="2" class="fp"/><rect x="24" y="16" width="9" height="9" rx="2"/><rect x="9" y="31" width="14" height="10" rx="2"/><rect x="28" y="28" width="11" height="13" rx="2" class="fp"/>',
+ declutter:'<path d="M8 22h32v19H8z" class="fp"/><path d="M8 22l6-8h20l6 8"/><path d="M24 36s-5-3-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 3-5 6-5 6z" class="fa"/>',
+ /* ideas */
+ hum:'<circle cx="14" cy="24" r="7" class="fp"/><path d="M12 24h4"/><path d="M24 24c3-6 5 6 8 0s5 6 8 0"/><path d="M26 15c2-1 3 0 4-1M26 33c2 1 3 0 4 1"/>',
+ cold:'<path d="M24 5c-8 12-12 18-12 24a12 12 0 0 0 24 0c0-6-4-12-12-24z" class="fp"/><path d="M18 30a6 6 0 0 0 6 6"/>',
+ legsup:'<path d="M37 5v38"/><path d="M5 41h32"/><circle cx="9" cy="35" r="3.2" class="fp"/><path d="M13 37h19V12"/><path d="M32 12h4"/>',
+ tapping:'<path d="M24 24c-6-12-18-12-18-2s12 10 18 2z" class="fp"/><path d="M24 24c6-12 18-12 18-2s-12 10-18 2z" class="fp"/><path d="M24 24c-4 6-12 12-14 8M24 24c4 6 12 12 14 8"/><path d="M24 16v16"/>',
+ sun:'<circle cx="24" cy="24" r="8" class="fa"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>',
+ sea:'<circle cx="34" cy="13" r="5" class="fa"/><path d="M5 28c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M5 36c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/>',
+ barefoot:'<path d="M18 15c-5 0-7 6-6 12 1 5 3 9 7 9s5-4 4-9c-1-6 0-12-5-12z" class="fp"/><circle cx="15" cy="9" r="1.6" class="fi"/><circle cx="19.5" cy="8" r="1.6" class="fi"/><path d="M5 42c3-5 3-5 5 0M30 42c2-6 3-6 5 0M37 42c2-7 3-7 5 0"/>',
+ bath:'<path d="M5 24h38v6a10 10 0 0 1-10 10H15A10 10 0 0 1 5 30z" class="fp"/><path d="M9 24V12a4 4 0 0 1 8 0"/><circle cx="26" cy="18" r="2.5"/><circle cx="33" cy="14" r="3"/><path d="M12 44l2-4M36 44l-2-4"/>',
+ drybrush:'<rect x="7" y="22" width="30" height="10" rx="4" class="fp"/><path d="M10 32v6M15 32v6M20 32v6M25 32v6M30 32v6"/><path d="M37 26h5"/><path d="M14 16c3-4 10-4 13 0"/>',
+ guasha:'<path d="M24 41S8 31 8 19a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z" class="fp"/><path d="M17 22c2 4 5 7 7 8"/>',
+ cook:'<path d="M8 22h32v10a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" class="fp"/><path d="M4 22h40"/><path d="M18 22v-4h12v4"/><path d="M17 8c-2 3 2 5 0 8M24 6c-2 3 2 5 0 8M31 8c-2 3 2 5 0 8"/>',
+ gratitude:'<rect x="10" y="6" width="28" height="36" rx="3" class="fp"/><path d="M16 15h3M16 23h3M16 31h3M23 15h9M23 23h9M23 31h6"/><path d="M40 6s-4-2.5-4-5" />',
+ plants:'<path d="M14 30h20l-3 12H17z" class="fp"/><path d="M24 30V16"/><path d="M24 22c-7 1-11-4-11-9 6 0 11 3 11 9z"/><path d="M24 18c6 0 10-4 10-9-6 0-10 3-10 9z" class="fa"/>',
+ sunset:'<rect x="14" y="5" width="20" height="38" rx="4" class="fp"/><path d="M21 38h6"/><path d="M28 16a6 6 0 1 1-6-6 5 5 0 0 0 6 6z" class="fa"/>',
+ nap:'<path d="M28 9a14 14 0 1 0 11 22A12 12 0 0 1 28 9z" class="fp"/><path d="M33 7h6l-6 7h6M40 18h4l-4 5h4"/>',
+ laugh:'<circle cx="24" cy="24" r="16" class="fp"/><path d="M16 20q2-3 4 0M28 20q2-3 4 0"/><path d="M15 27h18a9 9 0 0 1-18 0z" class="fa"/>',
+ custom:'<path d="M24 41S8 31 8 19a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z" class="fp"/><path d="M24 18v12M18 24h12"/>'
+};
+const icon = id => '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+(I[id]||I.custom)+'</g></svg>';
+const heartSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const tickSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function moodFace(v){
+  const mouth = ["M8 16q4-3 8 0","M8 15.5h8","M8 15q4 1.5 8 0","M8 14.5q4 3 8 0","M7.5 14q4.5 4.5 9 0"][v-1];
+  const eyes = v===1 ? '<path d="M8 9l2 1.5M16 9l-2 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' : (v===5 ? '<path d="M8 10q1.5-2 3 0M13 10q1.5-2 3 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' : '<circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/>');
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var('+MOODS[v-1][2]+')"/>'+eyes+'<path d="'+mouth+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const ds = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays = (s,n) => { const d=parse(s); d.setDate(d.getDate()+n); return ds(d); };
+const today = () => ds(new Date());
+const clone = o => JSON.parse(JSON.stringify(o||{}));
+const hash = s => { let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619);} return h>>>0; };
+const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+/* ---------- state ---------- */
+const S = { months:{}, settings:{approved:[],declined:[],custom:[]}, date:today(), filter:"all", range:30, quoteShift:0, tab:"today" };
+function catalog(){
+  const ideas = IDEAS.filter(x=>S.settings.approved.includes(x.id));
+  const custom = (S.settings.custom||[]).map(x=>({id:x.id,n:x.n,c:CATS[x.c]?x.c:"care",custom:true}));
+  return BASE.concat(ideas, custom);
+}
+const byId = () => Object.fromEntries(catalog().concat(IDEAS).map(r=>[r.id,r]));
+function rec(date, create){
+  const ym = date.slice(0,7);
+  if(!S.months[ym]){ if(!create) return null; S.months[ym]={}; }
+  if(!S.months[ym][date]){ if(!create) return null; S.months[ym][date]={done:[],want:[],mood:null,note:""}; }
+  const r=S.months[ym][date]; r.done=r.done||[]; r.want=r.want||[]; return r;
+}
+
+/* ---------- storage: private per-person db, device fallback ---------- */
+let col=null, mode="loading";
+const pending=new Map(), inflight=new Set(); let flushTimer=null, chain=Promise.resolve();
+const LS="routines-app-v1";
+function lsLoad(){ try{ const o=JSON.parse(localStorage.getItem(LS)||"null"); if(o){ S.months=o.months||{}; S.settings=Object.assign(S.settings,o.settings||{}); } }catch(e){} }
+function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify({months:S.months,settings:S.settings})); }catch(e){} }
+function queue(docId){ pending.set(docId,true); clearTimeout(flushTimer); flushTimer=setTimeout(flush,700); }
+function flush(){
+  const ids=[...pending.keys()]; pending.clear();
+  if(!col){ lsSave(); return; }
+  ids.forEach(id=>inflight.add(id));
+  chain = chain.then(async()=>{
+    for(const id of ids){
+      const body = id==="settings" ? clone(S.settings) : {days: clone(S.months[id.slice(2)]||{})};
+      try{ await col.doc(id).set(body); }
+      catch(e){
+        if(e && e.code==="unavailable"){ try{ await new Promise(r=>setTimeout(r,800+Math.random()*800)); await col.doc(id).set(body);}catch(e2){ toast("Couldn't save just now. Your change stays on screen; try again shortly."); } }
+        else if(e && e.code==="quota_exceeded"){ toast("Storage is full, so this change wasn't saved."); }
+        else { toast("Couldn't save that change."); }
+      }
+      inflight.delete(id);
+    }
+  });
+}
+const saveDay = d => queue("m-"+d.slice(0,7));
+const saveSettings = () => queue("settings");
+function setSync(t){ $("#sync").textContent=t; }
+
+async function start(){
+  lsLoad(); renderAll();
+  const cl = window.claude;
+  if(!cl || !cl.use){ mode="local"; setSync("Saved on this device"); return; }
+  try{
+    const [user, db] = await Promise.all([cl.use("user"), cl.use("db")]);
+    const uid = user ? await user.id() : null;
+    if(!db || !uid){ mode="local"; setSync("Saved on this device"); return; }
+    col = db.collection("data/users/"+uid);
+    let first=true;
+    const t=setTimeout(()=>{ if(first) setSync("Can't reach your saved data yet…"); },10000);
+    col.onSnapshot(snap=>{
+      for(const d of snap.docs){
+        if(pending.has(d.id)||inflight.has(d.id)) continue;
+        const data=d.data()||{};
+        if(d.id==="settings") S.settings=Object.assign({approved:[],declined:[],custom:[]}, clone(data));
+        else if(d.id.startsWith("m-")) S.months[d.id.slice(2)]=clone(data.days||{});
+      }
+      if(!snap.metadata.fromCache){
+        if(first){
+          first=false; clearTimeout(t);
+          // carry over anything kept on this device before syncing was available
+          if(snap.empty){ let any=false; for(const ym in S.months){ queue("m-"+ym); any=true; } if(any) queue("settings"); }
+        }
+        mode="db"; setSync("Saved privately to your account");
+      }
+      renderAll();
+    }, err=>{ clearTimeout(t); col=null; mode="local"; setSync("Saved on this device"); });
+  }catch(e){ mode="local"; setSync("Saved on this device"); }
+}
+
+/* ---------- toast + sparkle ---------- */
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2600); }
+function burst(el){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r=el.getBoundingClientRect(), cs=getComputedStyle(document.documentElement);
+  const cols=["--accent","--m4","--m5","--m3","--c-care"].map(v=>cs.getPropertyValue(v).trim());
+  for(let i=0;i<12;i++){
+    const s=document.createElement("i"); s.className="spark";
+    const a=Math.PI*2*i/12, dist=40+Math.random()*30;
+    s.style.left=(r.left+r.width/2)+"px"; s.style.top=(r.top+r.height/2)+"px";
+    s.style.background=cols[i%cols.length];
+    s.style.setProperty("--dx",Math.cos(a)*dist+"px"); s.style.setProperty("--dy",Math.sin(a)*dist+"px");
+    document.body.appendChild(s); setTimeout(()=>s.remove(),850);
+  }
+}
+
+/* ---------- TODAY ---------- */
+const CHEERS = [
+  ["A fresh page","What would feel good today? Tap a heart to wish for it."],
+  ["First one in","Your nervous system just said thank you."],
+  ["Two for you","Small rituals, big softness."],
+  ["Look at you glow","Three kind things for yourself already."],
+  ["You're on a roll","This is what taking care of yourself looks like."],
+  ["Wellness wizard mode","Five-plus. Your future self is grinning."],
+  ["Okay, superstar","So much care today. Rest counts too, remember."]
+];
+const DONE_LINES = ["Beautiful.","Logged with love.","Your body noticed.","That's the stuff.","Yes, you did.","Gold star energy.","Soft and strong.","Nervous system: hugged."];
+function renderToday(){
+  const t=today(), d=S.date, dd=parse(d);
+  const h=new Date().getHours();
+  $("#hello").textContent=(h<12?"Good morning":h<18?"Good afternoon":"Good evening")+", Maayan";
+  const rel = d===t?"Today":d===addDays(t,-1)?"Yesterday":d===addDays(t,1)?"Tomorrow":WD[dd.getDay()];
+  $("#datelabel").innerHTML = esc(rel) + '<small>'+esc(dd.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}))+'</small>';
+  const nb=document.querySelector('[data-act="day"][data-n="1"]'); nb.disabled = d>=addDays(t,1);
+  // quote
+  const q = QUOTES[(hash(d)+S.quoteShift)%QUOTES.length];
+  $("#quote").innerHTML = '<div class="mark" aria-hidden="true">“</div><p>'+esc(q[0])+'</p><div class="who"><span><b>'+esc(q[1])+'</b>'+(q[2]?' · '+esc(q[2]):'')+'</span><button class="linkbtn" data-act="quote">Another one</button></div>';
+  // progress
+  const r = rec(d,false)||{done:[],want:[],mood:null,note:""};
+  const cat=byId();
+  const done=r.done.filter(id=>cat[id]).length, want=r.want.filter(id=>cat[id]).length;
+  const wantDone=r.want.filter(id=>r.done.includes(id)).length;
+  const goal=Math.max(want,5), frac=Math.min(1,done/goal), C=2*Math.PI*36;
+  const ch=CHEERS[Math.min(done,6)];
+  const wishLine = want ? (wantDone===want ? "Every wish for today: done. Wow." : wantDone+" of "+want+" wishes done.") : "";
+  $("#progress").innerHTML =
+    '<div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--line)" stroke-width="9"/>'+
+    '<circle cx="42" cy="42" r="36" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*frac)+' '+C+'"/></svg>'+
+    '<div class="num"><div>'+done+'<small>done</small></div></div></div>'+
+    '<div class="cheer"><h2>'+esc(ch[0])+'</h2><p>'+esc(ch[1])+(wishLine?' '+esc(wishLine):'')+'</p></div>';
+  // moods
+  $("#moods").innerHTML = MOODS.map(([v,n,c])=>'<button class="mood" data-act="mood" data-v="'+v+'" aria-pressed="'+(r.mood===v)+'" style="--mc:var('+c+')">'+moodFace(v)+esc(n)+'</button>').join("");
+  const note=$("#note"); if(document.activeElement!==note) note.value=r.note||"";
+  // filters
+  const F=[["all","All"],["wish","My wishes"],["todo","Not yet"],["done","Done"]];
+  $("#filters").innerHTML = F.map(([k,n])=>'<button class="chip" data-act="filter" data-f="'+k+'" aria-pressed="'+(S.filter===k)+'">'+n+'</button>').join("");
+  // list
+  const list = catalog().filter(x=>{
+    if(S.filter==="wish") return r.want.includes(x.id);
+    if(S.filter==="done") return r.done.includes(x.id);
+    if(S.filter==="todo") return !r.done.includes(x.id);
+    return true;
+  });
+  if(!list.length){
+    const msg = S.filter==="wish" ? "No wishes yet for this day. Tap the heart on anything that sounds nice." : S.filter==="done" ? "Nothing checked off yet. Even a cup of herbal tea counts." : "Everything is done. Take a bow.";
+    $("#list").innerHTML='<div class="empty" style="margin-top:16px">'+esc(msg)+'</div>'; return;
+  }
+  let html="";
+  for(const c in CATS){
+    const items=list.filter(x=>x.c===c); if(!items.length) continue;
+    const nd=items.filter(x=>r.done.includes(x.id)).length;
+    html+='<section class="cat" style="--cc:var(--c-'+c+')"><div class="cat-h"><span class="dot"></span><h3>'+esc(CATS[c].n)+'</h3><span>'+(nd?nd+" done":"")+'</span></div><div class="grid">'+
+      items.map(x=>{
+        const isD=r.done.includes(x.id), isW=r.want.includes(x.id);
+        return '<div class="card'+(isD?' done':'')+'" data-id="'+esc(x.id)+'"><button class="card-main" data-act="done" aria-pressed="'+isD+'"><span class="blob">'+icon(x.id)+'</span><span class="name">'+esc(x.n)+'</span></button>'+
+        '<div class="card-foot"><button class="wish" data-act="want" aria-pressed="'+isW+'" aria-label="Wish for '+esc(x.n)+'">'+heartSvg+(isW?'Wished':'Wish')+'</button>'+
+        '<button class="tick" data-act="done" aria-label="Mark '+esc(x.n)+' done" aria-pressed="'+isD+'">'+tickSvg+'</button></div></div>';
+      }).join("")+'</div></section>';
+  }
+  $("#list").innerHTML=html;
+}
+
+/* ---------- DATA ---------- */
+function allDays(months){ const o={}; for(const ym in months) for(const d in months[ym]) o[d]=months[ym][d]; return o; }
+function exampleMonths(){
+  let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  const fav=["coffee","tea","walk","meditate","yoga","journal","faceroutine","music","heel","nature","book","dance","breath","paint","torah","friend"];
+  const m={}; const t=today();
+  for(let i=0;i<60;i++){
+    const d=addDays(t,-i); if(rnd()<.12) continue;
+    const n=2+Math.floor(rnd()*5), done=new Set();
+    while(done.size<n){ const k=Math.floor(Math.pow(rnd(),1.7)*fav.length); done.add(fav[k]); }
+    const dn=[...done]; let mood=2+Math.round(rnd()*2);
+    if(dn.includes("nature")||dn.includes("meditate")) mood++; if(dn.includes("dance")) mood++;
+    const want=dn.slice(0,2).concat(rnd()<.5?["pilates"]:[]);
+    (m[d.slice(0,7)]=m[d.slice(0,7)]||{})[d]={done:dn,want,mood:Math.min(5,mood)};
+  }
+  return m;
+}
+function computeStats(months, rangeDays){
+  const days=allDays(months), t=today(), cat=byId();
+  const logged=Object.keys(days).filter(d=>d<=t).sort();
+  let start = rangeDays ? addDays(t,-(rangeDays-1)) : (logged[0]||t);
+  const span=[]; for(let d=start; d<=t; d=addDays(d,1)) span.push(d);
+  const counts={}, catCounts={}, wd=Array(7).fill(0), wdN=Array(7).fill(0);
+  let total=0, active=0, wishes=0, wishesDone=0; const moodDays=[];
+  for(const d of span){
+    const r=days[d]; const w=parse(d).getDay(); wdN[w]++;
+    if(!r) continue;
+    const done=(r.done||[]).filter(id=>cat[id]);
+    if(done.length) active++;
+    total+=done.length; wd[w]+=done.length;
+    for(const id of done){ counts[id]=(counts[id]||0)+1; const c=cat[id].c; catCounts[c]=(catCounts[c]||0)+1; }
+    const want=(r.want||[]).filter(id=>cat[id]); wishes+=want.length; wishesDone+=want.filter(id=>done.includes(id)).length;
+    if(r.mood) moodDays.push({d,mood:r.mood,done});
+  }
+  // streak
+  let streak=0, s=t; if(!((days[s]||{}).done||[]).length) s=addDays(s,-1);
+  while(((days[s]||{}).done||[]).length){ streak++; s=addDays(s,-1); }
+  // calm insight
+  const avgMood = moodDays.length ? moodDays.reduce((a,b)=>a+b.mood,0)/moodDays.length : null;
+  const calm=[];
+  if(moodDays.length>=4){
+    const per={};
+    for(const m of moodDays) for(const id of m.done){ (per[id]=per[id]||[]).push(m.mood); }
+    for(const id in per){ const arr=per[id]; if(arr.length<2) continue; const av=arr.reduce((a,b)=>a+b,0)/arr.length; calm.push({id,av,n:arr.length,lift:av-avgMood}); }
+    calm.sort((a,b)=>b.lift-a.lift||b.n-a.n);
+  }
+  // missing favorites (all time)
+  const allCounts={}, last={};
+  for(const d of logged) for(const id of (days[d].done||[])) if(cat[id]){ allCounts[id]=(allCounts[id]||0)+1; last[id]=d; }
+  const miss=Object.keys(allCounts).sort((a,b)=>allCounts[b]-allCounts[a]).slice(0,10)
+    .map(id=>({id,ago:Math.round((parse(t)-parse(last[id]))/864e5)})).filter(x=>x.ago>=7).slice(0,4);
+  return {span,counts,catCounts,total,active,wishes,wishesDone,streak,avgMood,calm:calm.filter(x=>x.lift>0).slice(0,4),wd,wdN,days,miss,moodDays};
+}
+function renderData(){
+  const realAny = Object.values(allDays(S.months)).some(r=>(r.done||[]).length);
+  const months = realAny ? S.months : exampleMonths();
+  const st=computeStats(months, S.range), cat=byId();
+  const R=[[7,"7 days"],[30,"30 days"],[90,"90 days"],[0,"All time"]];
+  let h='<h2 style="font-size:28px;margin-top:10px">Your glow data</h2>'+
+    '<div class="seg" role="group" aria-label="Time range">'+R.map(([v,n])=>'<button data-act="range" data-r="'+v+'" aria-pressed="'+(S.range===v)+'">'+n+'</button>').join("")+'</div>';
+  if(!realAny) h+='<div class="banner">This is example data so you can see how it works. Your own graphs appear the moment you check off your first routine.</div>';
+  const follow = st.wishes ? Math.round(100*st.wishesDone/st.wishes)+"%" : "–";
+  const moodTxt = st.avgMood ? MOODS[Math.round(st.avgMood)-1][1] : "–";
+  h+='<div class="tiles">'+
+    tile(st.total,"Self-care moments", (st.active? (st.total/Math.max(1,st.active)).toFixed(1)+" per active day":"Check one off today"))+
+    tile(st.streak,"Day streak", st.streak? "days in a row with care":"Starts with one")+
+    tile(st.active+"<small style='font-size:16px;color:var(--muted)'>/"+st.span.length+"</small>","Days you showed up","")+
+    tile(follow,"Wish to done","of hearted routines you did")+
+    tile(st.avgMood?st.avgMood.toFixed(1):"–","Average feeling",st.avgMood?moodTxt+" (1 frazzled, 5 glowing)":"Tap a face on Today")+
+  '</div>';
+  // favorites
+  const top=Object.entries(st.counts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const max=top.length?top[0][1]:1;
+  h+='<section class="sec"><h2>Your favorite things to do for yourself</h2><p class="sub">What you actually reached for most.</p>';
+  h+= top.length ? '<div class="bars">'+top.map(([id,n])=>{ const x=cat[id]; return '<div class="bar" style="--cc:var(--c-'+x.c+')"><span class="bi">'+icon(id)+'</span><div style="min-width:0"><div class="bl">'+esc(x.n)+'</div><div class="track"><div class="fill" style="width:'+(100*n/max)+'%"></div></div></div><span class="n">'+n+'</span></div>'; }).join("")+'</div>'
+    : '<div class="empty">Nothing logged in this window yet.</div>';
+  h+='</section>';
+  // categories
+  const cs=Object.entries(st.catCounts).sort((a,b)=>b[1]-a[1]), ctot=cs.reduce((a,b)=>a+b[1],0);
+  h+='<section class="sec"><h2>Where your care goes</h2><p class="sub">Your self-care mix by kind.</p>';
+  if(ctot){
+    h+='<div class="stack" role="img" aria-label="Category mix">'+cs.map(([c,n])=>'<div style="--cc:var(--c-'+c+');flex:'+n+'" title="'+esc(CATS[c].n)+': '+n+'"></div>').join("")+'</div>';
+    h+='<div class="legend">'+cs.map(([c,n])=>'<div style="--cc:var(--c-'+c+')"><i></i>'+esc(CATS[c].n)+'<b>'+Math.round(100*n/ctot)+'%</b></div>').join("")+'</div>';
+    const missingCats=Object.keys(CATS).filter(c=>!st.catCounts[c]);
+    if(missingCats.length && missingCats.length<5) h+='<p class="note">Not touched in this window: '+missingCats.map(c=>esc(CATS[c].n)).join(", ")+'. Maybe one sounds nice this week?</p>';
+  } else h+='<div class="empty">Nothing logged in this window yet.</div>';
+  h+='</section>';
+  // heatmap last 5 weeks
+  const t=today(); const end=parse(t); const startD=addDays(t,-(28+end.getDay()));
+  h+='<section class="sec"><h2>Your last five weeks</h2><p class="sub">Each square is a day. Deeper color, more care.</p><div class="chartbox"><div class="heat">'+WD.map(w=>'<div class="wd">'+w[0]+'</div>').join("");
+  for(let d=startD; d<=addDays(t,6-end.getDay()); d=addDays(d,1)){
+    const r=st.days[d], n=r?(r.done||[]).filter(id=>cat[id]).length:0, fut=d>t;
+    const p=fut?0:Math.min(100,n*16);
+    h+='<div class="d'+(fut?' out':'')+(d===t?' today':'')+(p>=50?' hi':'')+'" style="--p:'+p+'%" title="'+d+': '+n+'">'+(fut?'':(n||''))+'</div>';
+  }
+  h+='</div></div></section>';
+  // calm insight
+  h+='<section class="sec"><h2>What calms you most</h2><p class="sub">Routines on days you felt better than your usual'+(st.avgMood?' ('+st.avgMood.toFixed(1)+')':'')+'.</p>';
+  if(st.calm.length){
+    h+='<div class="stackl">'+st.calm.map(x=>{ const r=cat[x.id]; return '<div class="insight" style="--cc:var(--c-'+r.c+')"><span class="bi">'+icon(x.id)+'</span><div style="min-width:0"><div class="t">'+esc(r.n)+'</div><div class="s">Feeling '+x.av.toFixed(1)+' on '+x.n+' days with it</div></div><span class="up">+'+x.lift.toFixed(1)+'</span></div>'; }).join("")+'</div>';
+    h+='<p class="note">A pattern from your own check-ins, not proof. The more days you log how you feel, the sharper it gets.</p>';
+  } else h+='<div class="empty">Log how you feel on at least 4 days (and do a routine twice) to unlock this.</div>';
+  h+='</section>';
+  // mood weather
+  if(st.moodDays.length>=2){
+    const W=320,H=110,pl=24,pr=8,pt=8,pb=20, n=st.span.length;
+    const x=i=>pl+(n<=1?0:i*(W-pl-pr)/(n-1)), y=v=>pt+(5-v)*(H-pt-pb)/4;
+    const idx=Object.fromEntries(st.span.map((d,i)=>[d,i]));
+    const pts=st.moodDays.map(m=>[x(idx[m.d]),y(m.mood)]);
+    let svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:560px;height:auto" role="img" aria-label="Feeling over time">';
+    for(let v=1;v<=5;v++) svg+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(y(v)+3.5)+'" font-size="10" text-anchor="end" fill="var(--muted)" font-weight="700">'+v+'</text>';
+    svg+='<path d="M'+pts.map(p=>p.join(",")).join(" L")+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    st.moodDays.forEach((m,i)=>{ svg+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="'+(i===st.moodDays.length-1?4.5:3)+'" fill="var('+MOODS[m.mood-1][2]+')" stroke="var(--surface)" stroke-width="1.5"/>'; });
+    svg+='<text x="'+pl+'" y="'+(H-4)+'" font-size="10" fill="var(--muted)" font-weight="700">'+esc(parse(st.span[0]).toLocaleDateString(undefined,{day:"numeric",month:"short"}))+'</text><text x="'+(W-pr)+'" y="'+(H-4)+'" font-size="10" text-anchor="end" fill="var(--muted)" font-weight="700">Today</text></svg>';
+    h+='<section class="sec"><h2>Nervous system weather</h2><p class="sub">How you felt, 1 frazzled to 5 glowing.</p><div class="chartbox">'+svg+'</div></section>';
+  }
+  // weekday rhythm
+  const avgs=st.wd.map((v,i)=>st.wdN[i]?v/st.wdN[i]:0), mx=Math.max(...avgs,0.01), best=avgs.indexOf(Math.max(...avgs));
+  h+='<section class="sec"><h2>Your weekly rhythm</h2><p class="sub">Average routines per weekday.'+(st.total?' '+WD[best]+'s are your most nourished day.':'')+'</p><div class="cols">'+
+    avgs.map((v,i)=>'<div class="col"><b>'+(v?v.toFixed(1):'0')+'</b><div class="c'+(i===best&&st.total?' top':'')+'" style="height:'+(8+80*v/mx)+'px"></div><span>'+WD[i]+'</span></div>').join("")+'</div></section>';
+  // miss you
+  if(st.miss.length){
+    h+='<section class="sec"><h2>Missing you</h2><p class="sub">Favorites you haven’t done in a while.</p><div class="stackl">'+st.miss.map(m=>{ const r=cat[m.id]; return '<div class="insight" style="--cc:var(--c-'+r.c+')"><span class="bi">'+icon(m.id)+'</span><div style="min-width:0"><div class="t">'+esc(r.n)+'</div><div class="s">Last time: '+m.ago+' days ago</div></div><button class="btn ghost" data-act="wishtoday" data-id="'+esc(m.id)+'">Wish for today</button></div>'; }).join("")+'</div></section>';
+  }
+  $("#view-data").innerHTML=h;
+}
+const tile=(v,l,h)=>'<div class="tile"><div class="v">'+v+'</div><div class="l">'+esc(l)+'</div>'+(h?'<div class="h">'+esc(h)+'</div>':'')+'</div>';
+
+/* ---------- IDEAS ---------- */
+function renderIdeas(){
+  const st=S.settings; const open=IDEAS.filter(x=>!st.approved.includes(x.id)&&!st.declined.includes(x.id));
+  let h='<h2 style="font-size:28px;margin-top:10px">Ideas for you</h2><p class="sub" style="color:var(--muted);margin:4px 0 14px">Routines I think you’d love, picked for nervous-system care. Add the ones that feel right.</p>';
+  h+= open.length ? '<div class="stackl">'+open.map(x=>'<div class="idea" style="--cc:var(--c-'+x.c+')"><span class="bi">'+icon(x.id)+'</span><div style="min-width:0"><div class="t">'+esc(x.n)+'</div><div class="w">'+esc(x.why)+'</div><div class="btns"><button class="btn" data-act="approve" data-id="'+x.id+'">Add to my routines</button><button class="btn ghost" data-act="decline" data-id="'+x.id+'">Not for me</button></div></div></div>').join("")+'</div>'
+    : '<div class="empty">You’ve gone through every idea. Add your own below.</div>';
+  h+='<section class="sec"><h2>Add your own</h2><p class="sub">Anything that makes you feel good.</p><form class="form" id="addform"><input id="newname" maxlength="60" placeholder="e.g. Sunset on the balcony" aria-label="Routine name" required><select id="newcat" aria-label="Kind">'+Object.entries(CATS).map(([k,v])=>'<option value="'+k+'">'+esc(v.n)+'</option>').join("")+'</select><button class="btn" type="submit">Add</button></form></section>';
+  const added=IDEAS.filter(x=>st.approved.includes(x.id)).map(x=>({id:x.id,n:x.n,k:"idea"})).concat((st.custom||[]).map(x=>({id:x.id,n:x.n,k:"custom"})));
+  if(added.length) h+='<section class="sec"><h3>Added by you</h3><div class="small-list" style="margin-top:8px">'+added.map(a=>'<span class="tag">'+esc(a.n)+'<button data-act="remove" data-k="'+a.k+'" data-id="'+esc(a.id)+'" aria-label="Remove '+esc(a.n)+'">Remove</button></span>').join("")+'</div></section>';
+  const dec=IDEAS.filter(x=>st.declined.includes(x.id));
+  if(dec.length) h+='<section class="sec"><h3>Skipped</h3><div class="small-list" style="margin-top:8px">'+dec.map(x=>'<span class="tag">'+esc(x.n)+'<button data-act="undecline" data-id="'+x.id+'">Bring back</button></span>').join("")+'</div></section>';
+  $("#view-ideas").innerHTML=h;
+}
+
+/* ---------- routing + render ---------- */
+function setTab(t){
+  if(!["today","data","ideas"].includes(t)) t="today"; S.tab=t;
+  for(const v of ["today","data","ideas"]) $("#view-"+v).hidden = v!==t;
+  document.querySelectorAll(".tabs button").forEach(b=>{ if(b.dataset.tab===t) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  renderAll();
+}
+function renderAll(){ if(S.tab==="today") renderToday(); else if(S.tab==="data") renderData(); else renderIdeas(); }
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const tabBtn=e.target.closest("[data-tab]");
+  if(tabBtn){ const t=tabBtn.dataset.tab; if(location.hash!=="#"+t) location.hash=t; else setTab(t); window.scrollTo(0,0); return; }
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const act=b.dataset.act;
+  if(act==="day"){ S.date=addDays(S.date,+b.dataset.n); renderToday(); return; }
+  if(act==="quote"){ S.quoteShift++; renderToday(); return; }
+  if(act==="filter"){ S.filter=b.dataset.f; renderToday(); return; }
+  if(act==="range"){ S.range=+b.dataset.r; renderData(); return; }
+  if(act==="mood"){ const r=rec(S.date,true), v=+b.dataset.v; r.mood = r.mood===v?null:v; saveDay(S.date); renderToday(); if(r.mood) toast(v<=2?"Thanks for noticing. Maybe a breath or some tea?":v===3?"Okay is okay.":"Love that for you."); return; }
+  if(act==="done"||act==="want"){
+    const card=b.closest(".card"), id=card.dataset.id, r=rec(S.date,true), key=act==="done"?"done":"want";
+    const i=r[key].indexOf(id); if(i>=0) r[key].splice(i,1); else r[key].push(id);
+    saveDay(S.date);
+    const nowOn=i<0;
+    renderToday();
+    if(key==="done"&&nowOn){
+      const nc=document.querySelector('.card[data-id="'+CSS.escape(id)+'"]');
+      if(nc){ nc.classList.add("pop"); burst(nc); }
+      toast(DONE_LINES[Math.floor(Math.random()*DONE_LINES.length)]);
+    }
+    return;
+  }
+  if(act==="wishtoday"){ const r=rec(today(),true), id=b.dataset.id; if(!r.want.includes(id)) r.want.push(id); saveDay(today()); toast("Added to today’s wishes"); b.disabled=true; b.textContent="Wished"; return; }
+  if(act==="approve"){ S.settings.approved.push(b.dataset.id); saveSettings(); renderIdeas(); toast("Added. Find it on your Today list."); return; }
+  if(act==="decline"){ S.settings.declined.push(b.dataset.id); saveSettings(); renderIdeas(); return; }
+  if(act==="undecline"){ S.settings.declined=S.settings.declined.filter(x=>x!==b.dataset.id); saveSettings(); renderIdeas(); return; }
+  if(act==="remove"){ const id=b.dataset.id; if(b.dataset.k==="idea") S.settings.approved=S.settings.approved.filter(x=>x!==id); else S.settings.custom=S.settings.custom.filter(x=>x.id!==id); saveSettings(); renderIdeas(); toast("Removed. Your past check-offs are kept."); return; }
+});
+document.addEventListener("submit", e=>{
+  if(e.target.id!=="addform") return; e.preventDefault();
+  const n=$("#newname").value.trim(), c=$("#newcat").value; if(!n) return;
+  S.settings.custom=(S.settings.custom||[]); S.settings.custom.push({id:"c"+Date.now().toString(36),n,c});
+  saveSettings(); renderIdeas(); toast("“"+n+"” is on your list now");
+});
+let noteT;
+$("#note").addEventListener("input", e=>{ clearTimeout(noteT); const d=S.date, v=e.target.value; noteT=setTimeout(()=>{ rec(d,true).note=v; saveDay(d); },500); });
+window.addEventListener("hashchange", ()=>setTab(location.hash.slice(1)));
+// roll over to the new day if the app stays open past midnight
+let lastToday=today();
+setInterval(()=>{ const t=today(); if(t!==lastToday){ if(S.date===lastToday) S.date=t; lastToday=t; renderAll(); } },60000);
+
+setTab(location.hash.slice(1)||"today");
+start();
+})();
+</script>
