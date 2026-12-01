@@ -1,9 +1,9 @@
-<title>Routines</title>
+<title>Soul Rituals</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
 <style>
-/* Layout: one soft garden column; a sticky date bar, illustrated routine tiles, and a bottom tab bar (Today / Glow data / Ideas). */
+/* Layout: one soft garden column; a sticky date bar, illustrated ritual tiles, and a bottom tab bar (Today / Glow data / Ideas). */
 :root{
   --bg:#F3F6EF; --surface:#FFFFFF; --ink:#24342F; --muted:#5F6F69; --line:#DCE4D8;
   --accent:#EE5E4A; --accent-soft:#FFE3DC; --accent-ink:#FFFFFF; --paper:#FFFFFF; --ok:#2F8F62;
@@ -264,7 +264,7 @@ textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:va
 
 <div class="wrap">
   <header class="sky" id="sky"></header>
-  <div class="sync" id="sync">Loading your routines…</div>
+  <div class="sync" id="sync">Loading your rituals…</div>
 
   <main id="view-today">
     <div class="datebar">
@@ -287,7 +287,8 @@ textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:va
       <label for="note" class="sub" style="display:block;margin:12px 0 6px">One good thing about this day</label>
       <textarea id="note" rows="2" placeholder="The tea was perfect. The sea was loud. I laughed with…"></textarea>
     </section>
-    <div class="filters" id="filters"></div>
+    <h2 style="font-size:24px;margin-top:26px">Today’s rituals</h2>
+    <div class="filters" id="filters" style="margin-top:10px"></div>
     <div id="list"></div>
   </main>
 
@@ -342,7 +343,7 @@ const IDEAS = [
   {id:"gratitude",n:"Modeh Ani & gratitude list",c:"create",why:"Start the day naming what is good. Three lines is enough."},
   {id:"plants",n:"Tend to plants",c:"home",why:"Watering and pruning is quiet, rhythmic, grounding."},
   {id:"sunset",n:"Phone-free evening",c:"home",why:"A screen sunset an hour before bed helps the body downshift."},
-  {id:"nap",n:"Rest or a short nap",c:"calm",why:"Rest is a routine too. Twenty minutes counts."},
+  {id:"nap",n:"Rest or a short nap",c:"calm",why:"Rest is a ritual too. Twenty minutes counts."},
   {id:"laugh",n:"Something that makes me laugh",c:"connect",why:"Laughing together is co-regulation at its most fun."}
 ];
 const QUOTES = [
@@ -668,14 +669,14 @@ function renderData(){
   const R=[[7,"7 days"],[30,"30 days"],[90,"90 days"],[0,"All time"]];
   let h='<h2 style="font-size:28px;margin-top:10px">Your glow data</h2>'+
     '<div class="seg" role="group" aria-label="Time range">'+R.map(([v,n])=>'<button data-act="range" data-r="'+v+'" aria-pressed="'+(S.range===v)+'">'+n+'</button>').join("")+'</div>';
-  if(!realAny) h+='<div class="banner">This is example data so you can see how it works. Your own graphs appear the moment you check off your first routine.</div>';
+  if(!realAny) h+='<div class="banner">This is example data so you can see how it works. Your own graphs appear the moment you check off your first ritual.</div>';
   const follow = st.wishes ? Math.round(100*st.wishesDone/st.wishes)+"%" : "–";
   const moodTxt = st.avgMood ? MOODS[Math.round(st.avgMood)-1][1] : "–";
   h+='<div class="tiles">'+
     tile(st.total,"Self-care moments", (st.active? (st.total/Math.max(1,st.active)).toFixed(1)+" per active day":"Check one off today"))+
     tile(st.streak,"Day streak", st.streak? "days in a row with care":"Starts with one")+
     tile(st.active+"<small style='font-size:16px;color:var(--muted)'>/"+st.span.length+"</small>","Days you showed up","")+
-    tile(follow,"Wish to done","of hearted routines you did")+
+    tile(follow,"Wish to done","of hearted rituals you did")+
     tile(st.avgMood?st.avgMood.toFixed(1):"–","Average feeling",st.avgMood?moodTxt+" (1 frazzled, 5 glowing)":"Tap a face on Today")+
   '</div>';
   const bs=badgeStats(); const got=BADGES.filter(b=>{const [a,n]=b[5](bs);return a>=n;}).length;
@@ -707,11 +708,11 @@ function renderData(){
   }
   h+='</div></div></section>';
   // calm insight
-  h+='<section class="sec"><h2>What calms you most</h2><p class="sub">Routines on days you felt better than your usual'+(st.avgMood?' ('+st.avgMood.toFixed(1)+')':'')+'.</p>';
+  h+='<section class="sec"><h2>What calms you most</h2><p class="sub">Rituals on days you felt better than your usual'+(st.avgMood?' ('+st.avgMood.toFixed(1)+')':'')+'.</p>';
   if(st.calm.length){
     h+='<div class="stackl">'+st.calm.map(x=>{ const r=cat[x.id]; return '<div class="insight" style="--cc:var(--c-'+r.c+')"><span class="bi">'+icon(x.id)+'</span><div style="min-width:0"><div class="t">'+esc(r.n)+'</div><div class="s">Feeling '+x.av.toFixed(1)+' on '+x.n+' days with it</div></div><span class="up">+'+x.lift.toFixed(1)+'</span></div>'; }).join("")+'</div>';
     h+='<p class="note">A pattern from your own check-ins, not proof. The more days you log how you feel, the sharper it gets.</p>';
-  } else h+='<div class="empty">Log how you feel on at least 4 days (and do a routine twice) to unlock this.</div>';
+  } else h+='<div class="empty">Log how you feel on at least 4 days (and do a ritual twice) to unlock this.</div>';
   h+='</section>';
   // mood weather
   if(st.moodDays.length>=2){
@@ -728,7 +729,7 @@ function renderData(){
   }
   // weekday rhythm
   const avgs=st.wd.map((v,i)=>st.wdN[i]?v/st.wdN[i]:0), mx=Math.max(...avgs,0.01), best=avgs.indexOf(Math.max(...avgs));
-  h+='<section class="sec"><h2>Your weekly rhythm</h2><p class="sub">Average routines per weekday.'+(st.total?' '+WD[best]+'s are your most nourished day.':'')+'</p><div class="cols">'+
+  h+='<section class="sec"><h2>Your weekly rhythm</h2><p class="sub">Average rituals per weekday.'+(st.total?' '+WD[best]+'s are your most nourished day.':'')+'</p><div class="cols">'+
     avgs.map((v,i)=>'<div class="col"><b>'+(v?v.toFixed(1):'0')+'</b><div class="c'+(i===best&&st.total?' top':'')+'" style="height:'+(8+80*v/mx)+'px"></div><span>'+WD[i]+'</span></div>').join("")+'</div></section>';
   // miss you
   if(st.miss.length){
@@ -741,10 +742,10 @@ const tile=(v,l,h)=>'<div class="tile"><div class="v">'+v+'</div><div class="l">
 /* ---------- IDEAS ---------- */
 function renderIdeas(){
   const st=S.settings; const open=IDEAS.filter(x=>!st.approved.includes(x.id)&&!st.declined.includes(x.id));
-  let h='<h2 style="font-size:28px;margin-top:10px">Ideas for you</h2><p class="sub" style="color:var(--muted);margin:4px 0 14px">Routines I think you’d love, picked for nervous-system care. Add the ones that feel right.</p>';
-  h+= open.length ? '<div class="stackl">'+open.map(x=>'<div class="idea" style="--cc:var(--c-'+x.c+')"><span class="bi">'+icon(x.id)+'</span><div style="min-width:0"><div class="t">'+esc(x.n)+'</div><div class="w">'+esc(x.why)+'</div><div class="btns"><button class="btn" data-act="approve" data-id="'+x.id+'">Add to my routines</button><button class="btn ghost" data-act="decline" data-id="'+x.id+'">Not for me</button></div></div></div>').join("")+'</div>'
+  let h='<h2 style="font-size:28px;margin-top:10px">Ideas for you</h2><p class="sub" style="color:var(--muted);margin:4px 0 14px">Rituals I think you’d love, picked for nervous-system care. Add the ones that feel right.</p>';
+  h+= open.length ? '<div class="stackl">'+open.map(x=>'<div class="idea" style="--cc:var(--c-'+x.c+')"><span class="bi">'+icon(x.id)+'</span><div style="min-width:0"><div class="t">'+esc(x.n)+'</div><div class="w">'+esc(x.why)+'</div><div class="btns"><button class="btn" data-act="approve" data-id="'+x.id+'">Add to my rituals</button><button class="btn ghost" data-act="decline" data-id="'+x.id+'">Not for me</button></div></div></div>').join("")+'</div>'
     : '<div class="empty">You’ve gone through every idea. Add your own below.</div>';
-  h+='<section class="sec"><h2>Add your own</h2><p class="sub">Anything that makes you feel good.</p><form class="form" id="addform"><input id="newname" maxlength="60" placeholder="e.g. Sunset on the balcony" aria-label="Routine name" required><select id="newcat" aria-label="Kind">'+Object.entries(CATS).map(([k,v])=>'<option value="'+k+'">'+esc(v.n)+'</option>').join("")+'</select><button class="btn" type="submit">Add</button></form></section>';
+  h+='<section class="sec"><h2>Add your own</h2><p class="sub">Anything that makes you feel good.</p><form class="form" id="addform"><input id="newname" maxlength="60" placeholder="e.g. Sunset on the balcony" aria-label="Ritual name" required><select id="newcat" aria-label="Kind">'+Object.entries(CATS).map(([k,v])=>'<option value="'+k+'">'+esc(v.n)+'</option>').join("")+'</select><button class="btn" type="submit">Add</button></form></section>';
   const added=IDEAS.filter(x=>st.approved.includes(x.id)).map(x=>({id:x.id,n:x.n,k:"idea"})).concat((st.custom||[]).map(x=>({id:x.id,n:x.n,k:"custom"})));
   if(added.length) h+='<section class="sec"><h3>Added by you</h3><div class="small-list" style="margin-top:8px">'+added.map(a=>'<span class="tag">'+esc(a.n)+'<button data-act="remove" data-k="'+a.k+'" data-id="'+esc(a.id)+'" aria-label="Remove '+esc(a.n)+'">Remove</button></span>').join("")+'</div></section>';
   const dec=IDEAS.filter(x=>st.declined.includes(x.id));
@@ -769,7 +770,7 @@ function renderSky(){
     let deco='<div class="deco" aria-hidden="true"><div class="orb"></div>';
     if(ph==="night") for(let i=0;i<16;i++){ const hs=hash("star"+i); deco+='<i class="star" style="left:'+(hs%96)+'%;top:'+((hs>>8)%88)+'%;animation-delay:-'+(hs%24)/10+'s"></i>'; }
     else [[22,6,70,38],[55,22,48,47],[80,31,88,56]].forEach(([t,dl,w,du])=>{ deco+='<i class="cloud" style="top:'+t+'%;width:'+w+'px;animation-delay:-'+dl+'s;animation-duration:'+du+'s"></i>'; });
-    sky.innerHTML=deco+'</div><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg>Routines</div><h1 class="hello" id="hello"></h1><p class="skysub" id="skysub"></p><div class="chips" id="skychips"></div>';
+    sky.innerHTML=deco+'</div><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg>Soul Rituals</div><h1 class="hello" id="hello"></h1><p class="skysub" id="skysub"></p><div class="chips" id="skychips"></div>';
   }
   $("#hello").textContent=PH[ph][0]+", Maayan"; $("#skysub").textContent=PH[ph][1];
   const p=petalsTotal(), L=level(p), streak=computeStats(S.months,7).streak, snd=soundOn();
@@ -823,7 +824,7 @@ function renderGarden(r){
   if(fl.length>=3) s+='<g class="bfly"><path d="M0 0c-7-9-15-4-11 2 2 3 7 3 11-2zM0 0c7-9 15-4 11 2-2 3-7 3-11-2z" fill="var(--b-care)"/></g>';
   s+='</svg>';
   gardenSeen={date:S.date,set:new Set(items.map(it=>it.id+(it.b?"b":"f")))};
-  const cap=!items.length?"Check off a routine to plant a flower. Tap a heart to plant a bud.":fl.length+" flower"+(fl.length===1?"":"s")+(bd.length?" · "+bd.length+" bud"+(bd.length===1?"":"s")+" waiting to bloom":"")+(fl.length>=3?" · a butterfly came to visit":"");
+  const cap=!items.length?"Check off a ritual to plant a flower. Tap a heart to plant a bud.":fl.length+" flower"+(fl.length===1?"":"s")+(bd.length?" · "+bd.length+" bud"+(bd.length===1?"":"s")+" waiting to bloom":"")+(fl.length>=3?" · a butterfly came to visit":"");
   $("#garden").innerHTML='<div class="gh"><h3>'+(S.date===today()?"Today’s garden":"This day’s garden")+'</h3><span>'+esc(cap)+'</span></div>'+s;
 }
 
@@ -865,8 +866,8 @@ function surprise(){
   step();
 }
 const BADGES=[
- ["first","First flower","Check off your first routine","nature","create",s=>[s.total,1]],
- ["bouquet","Bouquet day","5 routines in one day","dance","care",s=>[s.maxDay,5]],
+ ["first","First flower","Check off your first ritual","nature","create",s=>[s.total,1]],
+ ["bouquet","Bouquet day","5 rituals in one day","dance","care",s=>[s.maxDay,5]],
  ["wish","Wish granted","Do every wish on a day (2 or more)","claude","learn",s=>[s.wishDays,1]],
  ["streak3","Warming up","3-day streak","sun","move",s=>[s.best,3]],
  ["streak7","Week of glow","7-day streak","nature","nourish",s=>[s.best,7]],
