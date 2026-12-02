@@ -2,14 +2,14 @@
 <title>Soul Flow Cycle</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one calm column of "moon pages" — dashboard first, then today, guidance, calendar, diary. */
 :root{
   --bg:#F5F2F8; --surface:#FFFFFF; --surface-2:#EEE8F3; --ink:#241D2C; --ink-2:#5E5468; --ink-3:#8A8093;
   --line:#DDD5E4; --accent:#8E2A4D; --accent-ink:#FFFFFF; --moon:#C9C3D6; --moon-dark:#4A4358;
   --men:#B0304F; --fol:#1479A6; --ovu:#C2860F; --lut:#6A4FB0;
-  --good:#2E7D4F; --warn:#A86A00;
+  --good:#2E7D4F; --warn:#A86A00; --wine:#5C1A33; --wine-ink:#FBEFF3;
   --display:"Marcellus","Cormorant Garamond",Georgia,serif;
   --body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -18,13 +18,14 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141018; --surface:#1D1823; --surface-2:#271F2F; --ink:#F1EAF4; --ink-2:#B9AEC3; --ink-3:#8C8297;
   --line:#3A3145; --accent:#E0607A; --accent-ink:#1A0E14; --moon:#E8E2F2; --moon-dark:#3A3346;
-  --men:#E0607A; --fol:#4AA6CC; --ovu:#C98F22; --lut:#9C83E6; --good:#5BC285; --warn:#E0A84A; color-scheme:dark}}
+  --men:#E0607A; --fol:#4AA6CC; --ovu:#C98F22; --lut:#9C83E6; --good:#5BC285; --warn:#E0A84A; --wine:#5A1A32; --wine-ink:#FBEFF3; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141018; --surface:#1D1823; --surface-2:#271F2F; --ink:#F1EAF4; --ink-2:#B9AEC3; --ink-3:#8C8297;
   --line:#3A3145; --accent:#E0607A; --accent-ink:#1A0E14; --moon:#E8E2F2; --moon-dark:#3A3346;
-  --men:#E0607A; --fol:#4AA6CC; --ovu:#C98F22; --lut:#9C83E6; --good:#5BC285; --warn:#E0A84A; color-scheme:dark}
+  --men:#E0607A; --fol:#4AA6CC; --ovu:#C98F22; --lut:#9C83E6; --good:#5BC285; --warn:#E0A84A; --wine:#5A1A32; --wine-ink:#FBEFF3; color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px;display:flex;flex-direction:column;gap:22px}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:.01em}
@@ -158,10 +159,42 @@ footer{font-size:12.5px;color:var(--ink-3);max-width:70ch}
 .nextline .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85}
 .nextline .d{font-family:var(--display);font-size:clamp(22px,4vw,30px);line-height:1.1}
 .nextline .c{font-weight:700;font-size:15px}
-.toplines{display:flex;flex-direction:column;gap:8px}
-.lastline{background:color-mix(in srgb,var(--lut) 16%,var(--surface));color:var(--ink);padding-block:10px}
-.lastline .d{font-size:clamp(18px,3vw,22px)}
-.lastline .c{color:var(--ink-2)}
+.toplines{display:flex;flex-direction:column;gap:10px}
+/* hero: each skin is a self-contained look, readable in light and dark */
+.hero{--h-bg:radial-gradient(120% 140% at 85% 0%,#B23A5E 0%,#6E1A36 45%,#3A0B1D 100%);--h-ink:#FFF4F7;--h-sub:rgba(255,244,247,.72);--h-track:rgba(255,255,255,.16);--h-arc:#FFC2D1;--h-chip:rgba(255,255,255,.12);--h-band:rgba(20,0,8,.38);--h-glow:rgba(255,150,180,.35);
+  position:relative;overflow:hidden;border-radius:24px;background:var(--h-bg);color:var(--h-ink);display:flex;flex-direction:column;isolation:isolate}
+.hero::before{content:"";position:absolute;width:320px;height:320px;right:-80px;top:-120px;border-radius:50%;background:var(--h-glow);filter:blur(60px);z-index:-1}
+.hero[data-skin="rose"]{--h-bg:linear-gradient(150deg,#FFE4EA 0%,#F7B8C8 55%,#EE93AC 100%);--h-ink:#3B0F1E;--h-sub:rgba(59,15,30,.68);--h-track:rgba(59,15,30,.12);--h-arc:#9C1F45;--h-chip:rgba(255,255,255,.5);--h-band:rgba(59,15,30,.08);--h-glow:rgba(255,255,255,.7)}
+.hero[data-skin="moon"]{--h-bg:radial-gradient(120% 140% at 80% 0%,#4B4F9A 0%,#22244F 50%,#0E0F25 100%);--h-ink:#F1F0FF;--h-sub:rgba(241,240,255,.7);--h-track:rgba(255,255,255,.14);--h-arc:#D8D4FF;--h-chip:rgba(255,255,255,.1);--h-band:rgba(0,0,10,.35);--h-glow:rgba(190,180,255,.35)}
+.hero[data-skin="sage"]{--h-bg:linear-gradient(150deg,#EEF4EC 0%,#C7DCCB 55%,#9DBFA6 100%);--h-ink:#14301F;--h-sub:rgba(20,48,31,.68);--h-track:rgba(20,48,31,.12);--h-arc:#2F6B47;--h-chip:rgba(255,255,255,.5);--h-band:rgba(20,48,31,.08);--h-glow:rgba(255,255,255,.7)}
+.hero[data-skin="sunset"]{--h-bg:linear-gradient(140deg,#FFD3A8 0%,#F38B7A 50%,#B8406A 100%);--h-ink:#2E0A16;--h-sub:rgba(46,10,22,.7);--h-track:rgba(46,10,22,.14);--h-arc:#5A0F2C;--h-chip:rgba(255,255,255,.35);--h-band:rgba(46,10,22,.1);--h-glow:rgba(255,240,200,.6)}
+.hero-main{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 22px 18px}
+.hero-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hero .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--h-sub)}
+.hero .big{font-family:"Instrument Serif","Marcellus",Georgia,serif;font-size:clamp(60px,14vw,112px);line-height:.9;letter-spacing:-.02em;display:flex;align-items:baseline;gap:10px;font-variant-numeric:lining-nums}
+.hero .big em{font-size:.42em;font-style:italic;letter-spacing:0;color:var(--h-sub)}
+.hero .hdate{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(20px,3.4vw,26px);line-height:1.2}
+.hchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.hchips span{background:var(--h-chip);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;backdrop-filter:blur(6px)}
+.hring{flex:none}
+.hring svg{display:block}
+.hring text{fill:var(--h-ink)}
+.hero-last{background:var(--h-band);padding:12px 22px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.hero-last .ld{font-family:"Instrument Serif",Georgia,serif;font-size:21px;line-height:1.1}
+.hero-last .lc{font-size:13.5px;color:var(--h-sub);font-weight:500}
+.hero-last .pips{display:flex;gap:3px;margin-left:auto}
+.hero-last .pips i{width:8px;height:8px;border-radius:50%;background:var(--h-arc)}
+.hgear{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--h-chip);color:var(--h-ink);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.hcustom{padding:4px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.hcustom .row{gap:8px}
+.hcustom .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--h-sub);min-width:70px}
+.skin{width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:0}
+.skin[aria-pressed="true"]{border-color:var(--h-ink);box-shadow:0 0 0 2px var(--h-chip)}
+.hopt{border:0;background:var(--h-chip);color:var(--h-ink);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.hopt[aria-pressed="true"]{background:var(--h-ink);color:transparent;color:var(--h-band);background:var(--h-ink)}
+.hero[data-skin="wine"] .hopt[aria-pressed="true"],.hero[data-skin="moon"] .hopt[aria-pressed="true"]{color:#1a0a10}
+.hero[data-skin="rose"] .hopt[aria-pressed="true"],.hero[data-skin="sage"] .hopt[aria-pressed="true"],.hero[data-skin="sunset"] .hopt[aria-pressed="true"]{color:#fff}
+@media (max-width:520px){.hero-main{padding:20px 18px 14px}.hero-last{padding:12px 18px}.hring svg{width:104px;height:104px}}
 .weightline{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding-block:12px;align-items:center}
 .wstats{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:baseline}
 .wstats b{font-family:var(--display);font-weight:400;font-size:20px}
@@ -169,6 +202,11 @@ footer{font-size:12.5px;color:var(--ink-3);max-width:70ch}
 .wform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
 .wform input{width:96px}
 .whist{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.wgraph{flex-basis:100%;display:flex;flex-direction:column;gap:6px;max-width:440px}
+.wgraph svg{display:block;width:100%;height:auto;overflow:visible}
+.wgraph text{fill:var(--ink-3);font-family:var(--mono);font-size:10px}
+.wgraph .wsum{font-size:12.5px;color:var(--ink-2);display:flex;gap:4px 14px;flex-wrap:wrap}
+.wgraph .wsum b{color:var(--ink);font-family:var(--mono);font-weight:500}
 .install summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .install ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 </style>
@@ -176,8 +214,21 @@ footer{font-size:12.5px;color:var(--ink-3);max-width:70ch}
 
 <div class="wrap">
   <div class="toplines">
-    <div class="nextline" id="nextLine" role="status"></div>
-    <div class="nextline lastline" id="lastLine"></div>
+    <div class="hero" id="hero" data-skin="wine">
+      <div class="hero-main">
+        <div class="hero-text" id="nextLine" role="status"></div>
+        <div class="hring" id="hRing"></div>
+      </div>
+      <div class="hcustom" id="hCustom" hidden>
+        <div class="row"><span class="lab">Theme</span><span class="row" id="hSkins" role="group" aria-label="Theme"></span></div>
+        <div class="row"><span class="lab">Show</span><span class="row" id="hModes" role="group" aria-label="Big number shows">
+          <button class="hopt" data-mode="count">Countdown</button><button class="hopt" data-mode="date">Date</button></span></div>
+        <div class="row"><span class="lab">Ring</span><span class="row" id="hRings" role="group" aria-label="Cycle ring">
+          <button class="hopt" data-ring="on">Show</button><button class="hopt" data-ring="off">Hide</button></span></div>
+      </div>
+      <div class="hero-last" id="lastLine"></div>
+      <button class="hgear" id="hGear" aria-expanded="false" aria-controls="hCustom" aria-label="Customize this card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+    </div>
     <div class="nextline weightline">
       <span class="k">Weight</span>
       <div class="wstats" id="wStats"></div>
@@ -186,8 +237,10 @@ footer{font-size:12.5px;color:var(--ink-3);max-width:70ch}
         <input type="number" id="wInput" inputmode="decimal" step="0.1" min="20" max="700" placeholder="0.0" required>
         <select id="wUnit" aria-label="Unit"><option value="lb">lb</option><option value="kg">kg</option></select>
         <button class="btn primary" type="submit">Save</button>
+        <button class="linkbtn" type="button" id="wGraphBtn" aria-expanded="false" aria-controls="wGraph">Graph</button>
         <button class="linkbtn" type="button" id="wHistBtn" aria-expanded="false">History</button>
       </form>
+      <div id="wGraph" hidden class="wgraph"></div>
       <div id="wHist" hidden class="whist"></div>
     </div>
   </div>
@@ -756,40 +809,99 @@ function renderWheel(f){
    <text x="${c}" y="${c+18}" text-anchor="middle" style="fill:var(--ink);font-family:var(--display);font-size:56px">${f.cd}</text>
    <text x="${c}" y="${c+42}" text-anchor="middle" style="fill:var(--ink-2);font-size:13px">of ~${L} · ${PH[f.phase].name}</text></svg>`;
 }
+const SKINS=[['wine','Wine','linear-gradient(140deg,#B23A5E,#3A0B1D)'],['rose','Rose','linear-gradient(140deg,#FFE4EA,#EE93AC)'],['moon','Moonlight','linear-gradient(140deg,#4B4F9A,#0E0F25)'],['sage','Sage','linear-gradient(140deg,#EEF4EC,#9DBFA6)'],['sunset','Sunset','linear-gradient(140deg,#FFD3A8,#B8406A)']];
+const HERO={skin:pref('hskin')||'wine',mode:pref('hmode')||'count',ring:pref('hring')||'on'};
+function heroRing(f){
+  const S=132,r=56,c=S/2,C=2*Math.PI*r,frac=Math.min(1,f.cd/f.L),mp=moonPhase(TODAY);
+  const ox=c+r*Math.cos(2*Math.PI*((f.O-.5)/f.L)-Math.PI/2),oy=c+r*Math.sin(2*Math.PI*((f.O-.5)/f.L)-Math.PI/2);
+  return`<svg width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="Cycle day ${f.cd} of ${f.L}">
+   <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--h-track)" stroke-width="10"/>
+   <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--h-arc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>
+   <circle cx="${ox}" cy="${oy}" r="3.5" fill="var(--h-ink)" opacity=".8"/>
+   <g transform="translate(${c-15},${c-30})">${moonSVG(mp.age,30)}</g>
+   <text x="${c}" y="${c+20}" text-anchor="middle" style="font-family:'Instrument Serif',Georgia,serif;font-size:24px">Day ${f.cd}</text>
+   <text x="${c}" y="${c+36}" text-anchor="middle" style="font-size:10px;letter-spacing:.14em;font-weight:700;opacity:.7">OF ${f.L}</text></svg>`;
+}
 function renderNextLine(){
-  const np=nextPeriod();if(!np){$('nextLine').hidden=true;return}
-  const n=diff(TODAY,np.date);
-  $('nextLine').innerHTML=`<span class="k">Next period</span><span class="d">${nice(np.date,true)}</span><span class="c">${np.late?`Expected ${short(np.expected)} · ${np.late} days late`:n===0?'Expected today':n===1?'Tomorrow':'in '+n+' days'}</span>`;
+  const hero=$('hero');hero.dataset.skin=HERO.skin;
+  const np=nextPeriod(),f=info(TODAY);if(!np){$('nextLine').innerHTML='<span class="k">Next period</span><span class="hdate">Log a period to see predictions</span>';return}
+  const n=diff(TODAY,np.date),WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const full=`${WDL[np.date.getDay()]}, ${MOL[np.date.getMonth()]} ${np.date.getDate()}`;
+  let big,sub;
+  if(np.late){big=`${np.late}<em>${np.late===1?'day':'days'} late</em>`;sub=`Expected ${MOL[np.expected.getMonth()]} ${np.expected.getDate()}`}
+  else if(n===0){big='Today';sub=full}
+  else if(HERO.mode==='date'){big=`${MO[np.date.getMonth()]} ${np.date.getDate()}`;sub=`${WDL[np.date.getDay()]} · in ${n} ${n===1?'day':'days'}`}
+  else{big=`${n}<em>${n===1?'day':'days'}</em>`;sub=full}
+  const chips=f?[`${PH[f.phase].name} phase`,f.pms?'PMS window now':`PMS from ${short(add(f.nextStart,-7))}`,moonPhase(TODAY).name]:[];
+  $('nextLine').innerHTML=`<span class="k">Next period</span><div class="big">${big}</div><div class="hdate">${sub}</div><div class="hchips">${chips.map(c=>`<span>${c}</span>`).join('')}</div>`;
+  $('hRing').innerHTML=f&&HERO.ring==='on'?heroRing(f):'';$('hRing').hidden=HERO.ring!=='on';
+  $('hSkins').innerHTML=SKINS.map(k=>`<button class="skin" style="background:${k[2]}" data-skin="${k[0]}" aria-pressed="${k[0]===HERO.skin}" aria-label="${k[1]} theme" title="${k[1]}"></button>`).join('');
+  document.querySelectorAll('#hModes .hopt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===HERO.mode));
+  document.querySelectorAll('#hRings .hopt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ring===HERO.ring));
 }
 function renderLastLine(){
   const last=PER.filter(p=>p.sd<=TODAY).pop();if(!last){$('lastLine').hidden=true;return}
   const ago=diff(last.sd,TODAY);
-  $('lastLine').innerHTML=`<span class="k">Last period was</span><span class="d">${nice(last.sd,true)}${last.ed?' – '+short(last.ed):''}</span><span class="c">${ago===0?'Started today':ago===1?'Started yesterday':ago+' days ago'}${last.plen?' · '+last.plen+' days long':''}</span>`;
+  $('lastLine').innerHTML=`<span class="k">Last period</span><span class="ld">${MO[last.sd.getMonth()]} ${last.sd.getDate()}${last.ed?' – '+(last.ed.getMonth()!==last.sd.getMonth()?MO[last.ed.getMonth()]+' ':'')+last.ed.getDate():''}</span><span class="lc">${ago===0?'started today':ago===1?'started yesterday':ago+' days ago'}${last.plen?' · '+last.plen+' days':''}</span>${last.plen?`<span class="pips" aria-hidden="true">${'<i></i>'.repeat(Math.min(last.plen,12))}</span>`:''}`;
+}
+$('hGear').onclick=()=>{const c=$('hCustom');c.hidden=!c.hidden;$('hGear').setAttribute('aria-expanded',!c.hidden)};
+$('hCustom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.skin){HERO.skin=b.dataset.skin;pref('hskin',HERO.skin)}
+  if(b.dataset.mode){HERO.mode=b.dataset.mode;pref('hmode',HERO.mode)}
+  if(b.dataset.ring){HERO.ring=b.dataset.ring;pref('hring',HERO.ring)}
+  renderNextLine()});
+/* weight: every Save is kept as its own entry {d:date, t:timestamp, w, u} */
+const LB=2.20462;
+function wIn(x,u){return x.u===u||!x.u?x.w:(u==='lb'?x.w*LB:x.w/LB)}
+function r1(v){return Math.round(v*10)/10}
+function wTime(t){return new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function wSorted(){
+  if(!DB.weights)DB.weights=[];
+  DB.weights.forEach((x,i)=>{if(!x.t)x.t=P(x.d).getTime()+i}); // older entries had no time
+  return DB.weights.slice().sort((a,b)=>a.t-b.t);
 }
 function renderWeight(){
-  if(!DB.weights)DB.weights=[];
   const unit=pref('wunit')||'lb';$('wUnit').value=unit;
-  const W=DB.weights.slice().sort((a,b)=>a.d<b.d?-1:1),cur=W[W.length-1],prev=W[W.length-2];
-  const fmtW=x=>(Math.round(x.w*10)/10)+' '+(x.u||unit);
-  if(!cur){$('wStats').innerHTML='<span class="c">Type your weight and tap Save. Today\'s date is added for you.</span>';}
+  const W=wSorted(),cur=W[W.length-1],prev=W[W.length-2];
+  const fmtW=x=>r1(wIn(x,unit))+' '+unit;
+  if(!cur){$('wStats').innerHTML='<span class="c">Type your weight and tap Save. The date and time are added for you.</span>';}
   else{
-    let ch='';if(prev&&(prev.u||unit)===(cur.u||unit)){const d=Math.round((cur.w-prev.w)*10)/10;ch=d===0?' · no change':` · ${d>0?'+':''}${d} ${cur.u||unit}`}
+    let ch='';if(prev){const d=r1(wIn(cur,unit)-wIn(prev,unit));ch=d===0?' · no change':` · ${d>0?'+':''}${d} ${unit}`}
     $('wStats').innerHTML=`<span><span class="c">Current weight </span><b>${fmtW(cur)}</b><span class="c"> · ${short(P(cur.d),true)}${ch}</span></span>`+
       (prev?`<span><span class="c">Last time weighed </span><b>${fmtW(prev)}</b><span class="c"> · ${short(P(prev.d),true)}</span></span>`:'');
   }
-  $('wHist').innerHTML=W.length?W.slice().reverse().map(x=>`<span class="chip">${short(P(x.d),true)}: ${fmtW(x)} <button class="linkbtn" data-wdel="${x.d}" aria-label="Delete ${short(P(x.d),true)}" style="color:var(--ink-3)">×</button></span>`).join(''):'<span class="note">No weights saved yet.</span>';
+  $('wHist').innerHTML=W.length?W.slice().reverse().map(x=>`<span class="chip">${short(P(x.d),true)}, ${wTime(x.t)}: ${fmtW(x)} <button class="linkbtn" data-wdel="${x.t}" aria-label="Delete ${short(P(x.d),true)} ${wTime(x.t)}" style="color:var(--ink-3)">×</button></span>`).join(''):'<span class="note">No weights saved yet.</span>';
+  if(!$('wGraph').hidden)renderWeightGraph();
+}
+function renderWeightGraph(){
+  const unit=pref('wunit')||'lb',W=wSorted(),box=$('wGraph');
+  if(!W.length){box.innerHTML='<span class="note">Save your weight to start the graph.</span>';return}
+  const vs=W.map(x=>wIn(x,unit)),lo0=Math.min(...vs),hi0=Math.max(...vs),pad=Math.max(1,(hi0-lo0)*.15);
+  const lo=lo0-pad,hi=hi0+pad,Wd=320,H=120,m={l:36,r:10,t:10,b:20},pw=Wd-m.l-m.r,ph=H-m.t-m.b;
+  const t0=W[0].t,t1=W[W.length-1].t;
+  const X=t=>t1===t0?m.l+pw/2:m.l+(t-t0)/(t1-t0)*pw,Y=v=>m.t+(1-(v-lo)/(hi-lo))*ph;
+  const dl=t=>{const d=new Date(t);return MO[d.getMonth()]+' '+d.getDate()+(new Date(t0).getFullYear()!==new Date(t1).getFullYear()?" '"+String(d.getFullYear()).slice(2):'')};
+  let g=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(hi0)}" y2="${Y(hi0)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${m.l-5}" y="${Y(hi0)+3}" text-anchor="end">${r1(hi0)}</text>`;
+  if(hi0!==lo0)g+=`<line x1="${m.l}" x2="${Wd-m.r}" y1="${Y(lo0)}" y2="${Y(lo0)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${m.l-5}" y="${Y(lo0)+3}" text-anchor="end">${r1(lo0)}</text>`;
+  g+=`<text x="${X(t0)}" y="${H-4}" text-anchor="${t1===t0?'middle':'start'}">${dl(t0)}</text>`;
+  if(t1!==t0)g+=`<text x="${X(t1)}" y="${H-4}" text-anchor="end">${dl(t1)}</text>`;
+  const line=W.length>1?`<path d="${W.map((x,i)=>(i?'L':'M')+X(x.t).toFixed(1)+','+Y(vs[i]).toFixed(1)).join('')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`:'';
+  const dots=W.map((x,i)=>`<circle cx="${X(x.t).toFixed(1)}" cy="${Y(vs[i]).toFixed(1)}" r="${i===W.length-1?4:W.length>40?1.6:2.6}" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"><title>${short(P(x.d),true)}, ${wTime(x.t)}: ${r1(vs[i])} ${unit}</title></circle>`).join('');
+  const chg=r1(vs[vs.length-1]-vs[0]);
+  box.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Weight graph, ${W.length} weigh-ins from ${dl(t0)} to ${dl(t1)}, ${r1(vs[0])} to ${r1(vs[vs.length-1])} ${unit}">${g}${line}${dots}</svg>
+   <div class="wsum"><span>Weigh-ins <b>${W.length}</b></span><span>Lowest <b>${r1(lo0)}</b></span><span>Highest <b>${r1(hi0)}</b></span>${W.length>1?`<span>Change <b>${chg>0?'+':''}${chg} ${unit}</b></span>`:''}</div>`;
 }
 $('wForm').addEventListener('submit',e=>{
   e.preventDefault();const v=parseFloat($('wInput').value);if(!(v>0)){toast('Enter your weight as a number');return}
   const n=new Date(),d=F(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)),u=$('wUnit').value;
   if(!DB.weights)DB.weights=[];
-  const had=DB.weights.some(x=>x.d===d);
-  DB.weights=DB.weights.filter(x=>x.d!==d);DB.weights.push({d,w:v,u});
-  save();$('wInput').value='';renderWeight();toast(had?'Today\'s weight updated':'Weight saved for '+short(P(d)));
+  DB.weights.push({d,t:n.getTime(),w:v,u});
+  save();$('wInput').value='';renderWeight();toast('Weight saved for '+short(P(d))+', '+wTime(n.getTime()));
 });
 $('wUnit').onchange=e=>{pref('wunit',e.target.value);renderWeight()};
+$('wGraphBtn').onclick=e=>{const g=$('wGraph');g.hidden=!g.hidden;e.target.setAttribute('aria-expanded',!g.hidden);e.target.textContent=g.hidden?'Graph':'Hide graph';if(!g.hidden)renderWeightGraph()};
 $('wHistBtn').onclick=e=>{const h=$('wHist');h.hidden=!h.hidden;e.target.setAttribute('aria-expanded',!h.hidden);e.target.textContent=h.hidden?'History':'Hide history'};
-$('wHist').addEventListener('click',e=>{const b=e.target.closest('button[data-wdel]');if(!b)return;DB.weights=DB.weights.filter(x=>x.d!==b.dataset.wdel);save();renderWeight();toast('Weight deleted')});
+$('wHist').addEventListener('click',e=>{const b=e.target.closest('button[data-wdel]');if(!b)return;wSorted();DB.weights=DB.weights.filter(x=>String(x.t)!==b.dataset.wdel);save();renderWeight();toast('Weight deleted')});
 function renderToday(){
   const f=info(TODAY);if(!f)return;
   const mp=moonPhase(TODAY),ms=sign(moonLon(TODAY)),ss=sign(sunLon(TODAY));
@@ -1026,4 +1138,6 @@ if(pref('trends')==='0'){tt.setAttribute('aria-expanded','false');$('trends').hi
 refresh();
 })();
 </script>
+
+
 </body></html>
