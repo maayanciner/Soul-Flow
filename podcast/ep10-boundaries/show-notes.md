@@ -36,6 +36,8 @@ This episode is for education and inspiration, not a replacement for therapy or 
 | About 95% of who we are by our mid-thirties is memorized programs | Joe Dispenza, *Breaking the Habit of Being Yourself* (presented as his teaching) |
 | "If I am not for myself…" | Hillel, *Pirkei Avot* 1:14 |
 | The middle path | Rambam, *Mishneh Torah*, Hilchot De'ot 1:4 |
+| Leaning toward the other extreme to return to the middle | Rambam, *Mishneh Torah*, Hilchot De'ot 2:2 |
+| Neurons that fire together wire together | Donald Hebb (1949), the basis of how habits form in the brain |
 | Caring for the body is part of serving God | Rambam, *Mishneh Torah*, Hilchot De'ot 4:1 |
 | "You have been criticizing yourself for years…" | Louise Hay, *You Can Heal Your Life* (wording varies slightly between sources) |
 | When the Body Says No | Gabor Maté (2003), paraphrased |
