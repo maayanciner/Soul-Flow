@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soul Calm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* VOICE everyday and tender: a pocket calm kit, few loud moments
+   IDEA a soft tin of tools from the sea: each tool a tinted card you open
+   PICTURE the kit itself (tool tiles) under a deep-sea band; inside, the body map, mandala, canvas and timer are the pictures
+   COLOUR deep sea #1F5662 band, white ground, coral #E8553F accent, pastel tool tints
+   TYPE Baloo 2 + Nunito, Caveat for handwritten quotes (sister to Soul Rituals)
+   LAYOUT band with greeting, tool grid 2-4 columns, views open one calm column; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0F2328);--ink:light-dark(#1B2B30,#EAF2F0);--muted:light-dark(#5B6D70,#A3B7B6);
+--line:light-dark(#E2E8E6,#28444A);--soft:light-dark(#F5F8F7,#16323A);--sea:light-dark(#1F5662,#0A1A1F);--seaink:#F2FAF8;
+--coral:light-dark(#E8553F,#FF7F69);--coralsoft:light-dark(#FFE4DC,#4A2A24);--onc:light-dark(#FFFFFF,#1A0F0C);
+--t-body:light-dark(#FFD9C7,#5A3527);--t-feel:light-dark(#FCE3A6,#5A4A22);--t-color:light-dark(#DCD0F8,#40355E);--t-breathe:light-dark(#C7E6F2,#1F4B5B);
+--t-journal:light-dark(#D5EDD9,#24503A);--t-doodle:light-dark(#FFCADB,#5C2C3D);--t-grateful:light-dark(#FFE9B8,#5B4A1F);--t-joys:light-dark(#FFD0C4,#5E3229);
+--t-hope:light-dark(#CDEBE4,#1E5047);--t-ground:light-dark(#E7DECD,#4A4232);--t-memory:light-dark(#E0E6F0,#2C3A4F);
+--fd:"Baloo 2",ui-rounded,system-ui,sans-serif;--fb:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;--fh:"Caveat","Segoe Print",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{background:var(--sea);color:var(--seaink);padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:26px;position:relative;overflow:hidden}
+.band .wave{position:absolute;left:0;right:0;bottom:-1px;height:28px;width:100%;display:block}
+.brand{font-family:var(--fd);font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;opacity:.9}
+.brand svg{width:20px;height:20px}
+.hello{font-size:clamp(32px,6vw,46px);font-weight:800;margin-top:10px}
+.sub{color:var(--muted);margin:4px 0 0}
+.band .sub{color:var(--seaink);opacity:.82;font-weight:600;max-width:560px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sync{font-size:13px;opacity:.75}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.13);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.back{border:0;background:rgba(255,255,255,.15);color:var(--seaink);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;min-height:40px}
+/* tool grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px}
+.tool{border:0;border-radius:22px;padding:16px;text-align:left;background:var(--tc);display:flex;gap:12px;align-items:center;min-height:96px;transition:transform .18s}
+.tool:hover{transform:translateY(-2px) rotate(-.4deg)}
+.tool .ti{width:56px;height:56px;flex:none;border-radius:50%;background:var(--bg);padding:11px}
+.tool b{display:block;font-family:var(--fd);font-size:19px;line-height:1.1}
+.tool small{display:block;font-size:13.5px;color:var(--ink);opacity:.72;font-weight:600;margin-top:3px}
+.ico{display:block;width:100%;height:100%}
+h2.sec{font-size:24px;margin-top:30px}
+/* panels + controls */
+.panel{background:var(--soft);border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-top:16px}
+.panel h3{font-size:19px}
+.lbl{display:block;font-weight:800;font-size:15px;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:var(--onc)}
+.group{margin-top:12px}
+.group h4{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:800}
+textarea,input[type=text],input[type=search],select{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 13px;font-size:16px}
+textarea{resize:vertical;min-height:90px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:15px;background:var(--coral);color:var(--onc);min-height:44px}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--coral);height:30px}
+.rv{font-family:var(--fd);font-weight:800;font-size:30px;min-width:2.4ch;text-align:right;font-variant-numeric:tabular-nums}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.vh{display:flex;align-items:center;gap:14px;margin-top:22px}
+.vh .ti{width:64px;height:64px;flex:none;border-radius:50%;background:var(--tc);padding:12px}
+.vh h1{font-size:clamp(30px,5vw,40px)}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.safe{background:var(--coralsoft);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;margin-top:14px}
+/* body map */
+.bodyfig{background:var(--t-body);border-radius:22px;padding:14px;display:grid;place-items:center}
+.bodyfig svg{width:100%;max-width:260px;height:auto}
+.rg{fill:var(--bg);stroke:var(--ink);stroke-width:1.6;cursor:pointer;transition:fill .15s}
+.rg:hover{fill:var(--coralsoft)}
+.rg.on{fill:var(--coral)}
+.suggest{display:grid;gap:8px;margin-top:10px}
+.sg{display:flex;gap:12px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;width:100%}
+.sg .ti{width:40px;height:40px;flex:none;border-radius:50%;background:var(--tc);padding:7px}
+.sg b{display:block}.sg small{color:var(--muted);font-weight:600}
+/* mandala */
+.mand{background:var(--t-color);border-radius:22px;padding:14px;display:grid;place-items:center}
+.mand svg{width:100%;max-width:340px;height:auto}
+.pt{stroke:var(--ink);stroke-width:1.4;cursor:pointer}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+/* breathe */
+.bub{width:min(220px,60vw);aspect-ratio:1;margin:14px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E8F6FB,#4FA9D6);transform:scale(.55);transition:transform 4s ease-in-out;box-shadow:0 0 0 18px color-mix(in srgb,#4FA9D6 18%,transparent)}
+.bl{font-family:var(--fd);font-weight:800;font-size:24px;text-align:center}
+.link{display:flex;gap:12px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:12px;text-decoration:none;color:inherit}
+.link:hover{border-color:var(--coral)}
+.link .ti{width:46px;height:46px;flex:none;border-radius:14px;background:var(--t-breathe);padding:9px}
+.link b{display:block}.link small{color:var(--muted);font-weight:600}
+.play{margin-left:auto;width:40px;height:40px;flex:none;border-radius:50%;background:var(--coral);color:var(--onc);display:grid;place-items:center}
+.play svg{width:16px;height:16px}
+.list{display:grid;gap:10px}
+/* journal */
+.timer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--t-journal);border-radius:22px;padding:14px 18px;margin-top:16px}
+.clock{font-family:var(--fd);font-weight:800;font-size:clamp(46px,10vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.tbar{flex:1 1 160px;height:12px;background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:999px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--coral);border-radius:999px;transition:width 1s linear}
+.jt{min-height:260px;font-size:17px;line-height:1.6}
+/* doodle */
+.pad{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:#fff;touch-action:none;height:min(62vh,520px)}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.pad.fade canvas{transition:opacity 1.6s ease,transform 1.6s ease;opacity:0;transform:scale(.9) rotate(-3deg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+/* gratitude */
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px}
+@media(max-width:640px){.gl{grid-template-columns:1fr}}
+.gi{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}
+.gi span{font-family:var(--fd);font-weight:800;color:var(--muted);text-align:right}
+.gi.ok span{color:var(--coral)}
+.prog{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--coral);border-radius:999px;transition:width .3s}
+/* joys */
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:12px}
+.joy{border:1.5px solid var(--line);background:var(--bg);border-radius:18px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:84px}
+.joy b{font-size:15px;line-height:1.25}
+.joy small{color:var(--muted);font-weight:700;font-size:13px}
+.joy.did{background:var(--t-joys);border-color:transparent}
+/* quotes */
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin-top:14px}
+.q{border:1.5px solid var(--line);background:var(--bg);border-radius:20px;padding:14px 16px;text-align:left}
+.q p{font-family:var(--fh);font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:600}
+.q small{color:var(--muted);font-weight:700;font-size:13.5px}
+.q[aria-pressed=true]{background:var(--t-hope);border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.bigq{font-family:var(--fh);font-size:clamp(28px,5vw,36px);line-height:1.1;font-weight:700;margin:0}
+/* ground */
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}
+.step .n{width:56px;height:56px;border-radius:50%;background:var(--t-ground);display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:28px}
+/* memory */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ent{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.ent .ti{width:44px;height:44px;border-radius:50%;background:var(--tc);padding:8px}
+.eh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.eh b{font-family:var(--fd);font-size:17px}
+.eh time{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+.ent p{margin:4px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.lvl{display:inline-block;background:var(--coral);color:var(--onc);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;white-space:nowrap}
+.del{border:0;background:none;color:var(--muted);font-weight:800;font-size:13px;padding:6px 0;margin-top:4px}
+.ent img{max-width:min(100%,320px);max-height:260px;width:auto;border-radius:12px;border:1px solid var(--line);margin-top:8px;display:block}
+.ent details{margin-top:6px}.ent summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:14px}
+.pre{white-space:pre-wrap}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+.bars{display:grid;gap:7px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--coral);border-radius:999px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);font-weight:600;padding:16px;text-align:center;border:1.5px dashed var(--line);border-radius:18px;margin-top:12px}
+.recent{display:grid;gap:10px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:999px;font-weight:800;font-size:14.5px;z-index:30;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+.toast button{border:0;background:var(--coral);color:var(--onc);border-radius:999px;padding:6px 14px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-3 6-3 9 0s6 3 9 0M3 19c3-3 6-3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="6" r="3" fill="currentColor"/></svg>Soul Calm</div>
+      <span class="sync" id="sync">Opening your kit…</span>
+    </div>
+    <div id="bandbody">
+      <h1 class="hello" id="hello">Hi Maayan</h1>
+      <p class="sub">Take a breath. Pick whatever feels right: a check-in, a doodle, a few words. Everything you write here is remembered.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C200 0 400 30 600 14 S1000 2 1200 16 V28 H0Z" fill="var(--bg)"/></svg>
+</header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+"use strict";
+/* ---------- data ---------- */
+const TOOLS = [
+  ["body","Body check-in","Where do I feel it?","t-body"],
+  ["feel","Name my feelings","Find the words","t-feel"],
+  ["color","Color my mood","Fill a mandala","t-color"],
+  ["breathe","Breathe & meditate","Louise Hay and more","t-breathe"],
+  ["journal","5-minute journal","Timer on, pen moving","t-journal"],
+  ["doodle","Doodle it out","Scribble, then let go","t-doodle"],
+  ["grateful","20 grateful things","Count the good","t-grateful"],
+  ["joys","My joys & rituals","From Soul Rituals","t-joys"],
+  ["hope","Pick a hope quote","And tell me why","t-hope"],
+  ["ground","5-4-3-2-1 grounding","Come back to now","t-ground"],
+  ["memory","My memory","Everything I've logged","t-memory"]
+];
+const TOOL = Object.fromEntries(TOOLS.map(t=>[t[0],t]));
+const IC = {
+ body:'<circle cx="24" cy="9" r="5" class="f"/><path d="M14 18h20M24 16v14M24 30l-6 13M24 30l6 13M14 18l-4 12M34 18l4 12"/><circle cx="24" cy="22" r="2.4" class="a"/>',
+ feel:'<circle cx="24" cy="24" r="16" class="f"/><path d="M17 21h1M30 21h1"/><path d="M17 29q7 6 14 0"/>',
+ color:'<circle cx="24" cy="24" r="5" class="a"/><circle cx="24" cy="12" r="6" class="f"/><circle cx="35" cy="20" r="6" class="f"/><circle cx="31" cy="34" r="6" class="f"/><circle cx="17" cy="34" r="6" class="f"/><circle cx="13" cy="20" r="6" class="f"/>',
+ breathe:'<path d="M6 17h22a5 5 0 1 0-5-5"/><path d="M6 25h31a5 5 0 1 1-5 5"/><path d="M6 33h15"/>',
+ journal:'<rect x="12" y="6" width="26" height="36" rx="3" class="f"/><path d="M18 15h14M18 21h14M18 27h9"/><circle cx="35" cy="37" r="7" class="a"/><path d="M35 34v3l2 1.5"/>',
+ doodle:'<path d="M8 36c6-14 10 4 16-8s8 6 16-6"/><path d="M33 8l7 7-17 17-8 1 1-8z" class="f"/>',
+ grateful:'<path d="M24 40S8 30 8 18a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 12-16 22-16 22z" class="a"/><path d="M18 20h12M24 14v12"/>',
+ joys:'<path d="M14 26l10 18 10-18z" class="f"/><circle cx="17" cy="17" r="5" class="a"/><circle cx="31" cy="17" r="5" class="a"/><circle cx="24" cy="11" r="5" class="f"/>',
+ hope:'<path d="M24 6c0 8-8 10-8 18a8 8 0 0 0 16 0c0-8-8-10-8-18z" class="a"/><path d="M10 42h28"/><path d="M24 30v12"/>',
+ ground:'<path d="M24 40V22"/><path d="M24 26c-8 0-12-6-12-12 7 0 12 5 12 12zM24 22c7 0 11-5 11-11-6 0-11 4-11 11z" class="f"/><path d="M8 42h32M14 42c2-3 4-3 6 0M28 42c2-3 4-3 6 0"/>',
+ memory:'<rect x="8" y="10" width="32" height="30" rx="4" class="f"/><path d="M8 18h32M16 6v8M32 6v8"/><path d="M15 26h6M15 32h12M27 26h6"/>',
+ play:'<path d="M18 12v24l20-12z" class="a"/>',
+ star:'<path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" class="f"/>'
+};
+const icon = k => '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><style>.f{fill:var(--bg)}.a{fill:var(--coral)}</style><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||IC.star)+'</g></svg>';
+
+const REGIONS = [["head","Head"],["jaw","Jaw & face"],["throat","Throat"],["shoulders","Shoulders"],["chest","Chest & heart"],["stomach","Stomach"],["belly","Lower belly"],["back","Back & spine"],["arms","Arms"],["hands","Hands"],["hips","Hips & pelvis"],["legs","Legs"],["feet","Feet"],["all","All over"]];
+const SYMPTOMS = ["Tight","Pain / ache","Jitters / shaky","Racing heart","Shallow breath","Butterflies","Nausea","Heavy","Hot / flushed","Cold","Numb / tingly","Tired / drained","Headache","Clenched","Lump in throat","Restless","Bloated","Can't sit still"];
+const CAUSES = ["Work","Family","Kids","My husband","Money","Health","Poor sleep","Food","Too much to do","Something someone said","The news","My cycle","A memory","Social media","Noise / crowds","I don't know"];
+const STARTED = ["Just now","Earlier today","A few days","It's ongoing"];
+const EMOTIONS = {
+  "Anxious":["Worried","Nervous","Overwhelmed","Panicky","On edge","Insecure"],
+  "Sad":["Lonely","Heavy","Disappointed","Hurt","Grieving","Hopeless"],
+  "Angry":["Frustrated","Irritated","Resentful","Jealous","Unappreciated"],
+  "Tired":["Drained","Numb","Flat","Burnt out","Bored"],
+  "Afraid":["Scared","Vulnerable","Unsafe","Uncertain"],
+  "Good":["Calm","Grateful","Hopeful","Loved","Content","Joyful","Proud","Relieved","Inspired"]
+};
+const NEEDS = ["Rest","A hug","To be heard","Space","Movement","Comfort food","Water","To cry","Nature","Quiet","Help","Fun"];
+const PALETTE = ["#E8553F","#F28C3A","#F5C842","#7CC48A","#3FA7A0","#4F8FD6","#7B66D9","#D35FA8","#F6B8C8","#BFE3F0","#8A6A4F","#2B2B33","#FFFFFF"];
+const QUOTES = [
+  ["Every thought we think is creating our future.","Louise Hay"],
+  ["You have been criticizing yourself for years and it hasn't worked. Try approving of yourself and see what happens.","Louise Hay"],
+  ["Hope is being able to see that there is light despite all of the darkness.","Desmond Tutu"],
+  ["“Hope” is the thing with feathers that perches in the soul.","Emily Dickinson"],
+  ["Once you choose hope, anything's possible.","Christopher Reeve"],
+  ["Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence.","Helen Keller"],
+  ["The whole world is a very narrow bridge, and the main thing is not to be afraid at all.","Rebbe Nachman of Breslov"],
+  ["Gam zu l'tova. This too is for the good.","Nachum Ish Gamzu"],
+  ["No matter how long the winter, spring is sure to follow.","Proverb"],
+  ["Out of difficulties grow miracles.","Jean de La Bruyère"]
+];
+const PROMPTS = ["What's taking up the most space in my mind right now?","What is my body trying to tell me today?","If my stress could talk, what would it say?","What would I tell a friend who felt like this?","What do I need more of, and less of, this week?","What is one thing I can let go of today?","Just write. Whatever comes."];
+/* lists carried over from the Soul Rituals app */
+const JOYS = ["Flowers bouquet","Singing","Listening to music","Talking to family","Bath with Epsom salt","A hug and a kiss","Time with my husband","Playing with my boys"];
+const RITUALS = {
+  "Calm & breathe":["Meditation","Self breathwork","Breath session with Shlomit","Listening to music","Psychotherapy with Chaya","Warm pillow","Essential oils","Legs up the wall","Diaphragmatic breathing"],
+  "Move my body":["Yoga","Pilates","Stretches","Dancing","Walk","Nature walk","Morning sunshine","Barefoot grounding","Fascia release tool"],
+  "Pamper & care":["Heel soak, scrub, cream & socks","Face mask","Face massage","Body massage with Nofar","Warm bath with Epsom salt","Belly massage","Neck massage","Warm foot soak","Mindful shower"],
+  "Nourish":["Herbal tea","Coffee","Mindful eating","Make natural medicine","Lunch at Carrot"],
+  "Create & express":["Journaling","Write poems","Paint","Sketch","Affirmations"],
+  "Learn & connect":["Read a book","Listen to a podcast","Learn Torah","Meet a friend","Cuddle time"],
+  "Home & space":["Organize a space","Get rid of old stuff"]
+};
+const RITUALS_URL = "https://claude.ai/artifact/Wdj23frKLu9K7NUhjCoRAd";
+const MEDS = [
+  ["Louise Hay guided meditations","YouTube · a list of her meditations","https://www.youtube.com/results?search_query=louise+hay+guided+meditation"],
+  ["Louise Hay morning affirmations","YouTube · start the day kindly","https://www.youtube.com/results?search_query=louise+hay+morning+affirmations"],
+  ["Louise Hay evening meditation for sleep","YouTube · wind down","https://www.youtube.com/results?search_query=louise+hay+evening+meditation+sleep"],
+  ["LouiseHay.com","Her official site: affirmations and books","https://www.louisehay.com/"],
+  ["My favorite meditation","Saved in Soul Rituals · YouTube","https://youtu.be/3qT-jGAbIZo?si=4Pgf0b6R2bNBiKab"]
+];
+const LABEL = {body:"Body check-in",feel:"Feelings",color:"Mood colors",breathe:"Breathing & meditation",journal:"Journal",doodle:"Doodle",grateful:"Gratitude list",joy:"Joy & ritual",hope:"Hope quote",ground:"Grounding"};
+const TINT = {joy:"t-joys",hope:"t-hope"};
+const ICK = {joy:"joys"};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const dayKey = t => { const d=new Date(t); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmt = t => { const d=new Date(t), today=dayKey(Date.now()), y=dayKey(Date.now()-864e5), k=dayKey(t);
+  const tm=d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+  return (k===today?"Today":k===y?"Yesterday":d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}))+", "+tm; };
+const chips = (list,sel,act) => list.map(x=>'<button class="chip" data-act="'+act+'" data-v="'+esc(x)+'" aria-pressed="'+sel.includes(x)+'">'+esc(x)+'</button>').join("");
+const tog = (arr,v) => { const i=arr.indexOf(v); if(i>=0) arr.splice(i,1); else arr.push(v); };
+const safeUrl = u => /^https:\/\//.test(u)?u:"#";
+const LS = "soul-calm-v1";
+function lsGet(k,d){ try{ const v=localStorage.getItem(LS+":"+k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(LS+":"+k,JSON.stringify(v)); }catch(e){} }
+
+/* ---------- memory store ---------- */
+let entries = lsGet("entries",[]), col=null;
+const busy = new Set();
+function persistLocal(){ lsSet("entries",entries); }
+async function saveEntry(e){
+  e.id=e.id||e.type+"-"+uid(); e.at=e.at||Date.now();
+  entries=entries.filter(x=>x.id!==e.id).concat(e); persistLocal(); renderStats();
+  if(!col) return e;
+  busy.add(e.id);
+  try{ await col.doc(e.id).set(e); }
+  catch(err){ try{ await new Promise(r=>setTimeout(r,900)); await col.doc(e.id).set(e); }catch(err2){ toast(err2&&err2.code==="quota_exceeded"?"Storage is full, so this one stays on this device only.":"Saved on this device. I'll keep trying to sync."); } }
+  busy.delete(e.id); return e;
+}
+async function removeEntry(id){
+  const e=entries.find(x=>x.id===id); if(!e) return;
+  entries=entries.filter(x=>x.id!==id); persistLocal(); render();
+  toast("Removed from memory",()=>{ saveEntry(e).then(render); });
+  if(col){ busy.add(id); try{ await col.doc(id).delete(); }catch(err){} busy.delete(id); }
+}
+async function connect(){
+  const cl=window.claude;
+  if(!cl||!cl.use){ $("#sync").textContent="Saved on this device"; return; }
+  try{
+    const [user,db]=await Promise.all([cl.use("user"),cl.use("db")]);
+    const id=user?await user.id():null;
+    if(!db||!id){ $("#sync").textContent="Saved on this device"; return; }
+    col=db.collection("data/users/"+id);
+    let first=true; const t=setTimeout(()=>{ if(first) $("#sync").textContent="Still reaching your memory…"; },10000);
+    col.onSnapshot(snap=>{
+      const remote=snap.docs.map(d=>d.data()).filter(x=>x&&x.id);
+      const ids=new Set(remote.map(x=>x.id));
+      if(first&&!snap.metadata.fromCache){
+        first=false; clearTimeout(t);
+        entries.filter(x=>!ids.has(x.id)).forEach(x=>saveEntry(x)); // carry over device-only entries
+      }
+      const keep=entries.filter(x=>busy.has(x.id)||(!ids.has(x.id)&&first));
+      entries=remote.filter(x=>!busy.has(x.id)).concat(keep);
+      persistLocal();
+      if(!snap.metadata.fromCache) $("#sync").textContent="Remembered privately in your account";
+      if(!editing()) render(); else renderStats();
+    },()=>{ clearTimeout(t); col=null; $("#sync").textContent="Saved on this device"; });
+  }catch(e){ $("#sync").textContent="Saved on this device"; }
+}
+const editing = () => { const a=document.activeElement; return a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT")&&a.type!=="range"; };
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg,undo){ const t=$("#toast"); t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button id="undo">Undo</button>':''); t.hidden=false;
+  if(undo) $("#undo").onclick=()=>{ t.hidden=true; undo(); };
+  clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,undo?6000:2800); }
+
+/* ---------- sound ---------- */
+let actx=null;
+function tone(fs,gap,len,vol){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  fs.forEach((f,i)=>{ const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*gap; o.type="sine"; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0008,t+len); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+len+.05); }); }catch(e){} }
+const chime = () => tone([523,659,784,1047],.18,1.4,.09);
+
+/* ---------- drafts (per tool, kept until saved) ---------- */
+const D = lsGet("drafts",{});
+const draft = (k,init) => (D[k]=D[k]||init());
+const keepDrafts = () => lsSet("drafts",D);
+const clearDraft = k => { delete D[k]; keepDrafts(); };
+
+/* ---------- views ---------- */
+let route="home";
+function header(k,title,sub){ const t=TOOL[k]; return '<div class="vh" style="--tc:var(--'+t[3]+')"><span class="ti">'+icon(k)+'</span><div><h1>'+esc(title||t[1])+'</h1><p class="sub">'+esc(sub||"")+'</p></div></div>'; }
+function renderStats(){
+  if(!$("#stats")) return;
+  const today=dayKey(Date.now()), td=entries.filter(e=>dayKey(e.at)===today).length;
+  const lastBody=entries.filter(e=>e.type==="body").sort((a,b)=>b.at-a.at)[0];
+  const days=new Set(entries.map(e=>dayKey(e.at))).size;
+  $("#stats").innerHTML='<span class="stat">'+td+' kind thing'+(td===1?'':'s')+' today</span><span class="stat">'+entries.length+' memories</span><span class="stat">'+days+' day'+(days===1?'':'s')+' showing up</span>'+(lastBody?'<span class="stat">Last body check: '+esc(fmt(lastBody.at))+'</span>':'');
+}
+function renderBand(){
+  const h=new Date().getHours(), g=h<5?"Hi":h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Hi";
+  const home=route==="home";
+  $("#bandbody").innerHTML = home
+    ? '<h1 class="hello">'+g+', Maayan</h1><p class="sub">Take a breath. Pick whatever feels right: a check-in, a doodle, a few words. Everything you write here is remembered.</p><div class="stats" id="stats"></div>'
+    : '<div class="btns" style="margin-top:12px"><button class="back" data-go="home">← All tools</button>'+(route!=="memory"?'<button class="back" data-go="memory">My memory</button>':'')+'</div>';
+  if(home) renderStats();
+}
+
+function vHome(){
+  let h='<div class="grid">'+TOOLS.map(([k,n,s,c])=>'<button class="tool" data-go="'+k+'" style="--tc:var(--'+c+')"><span class="ti">'+icon(k)+'</span><span><b>'+esc(n)+'</b><small>'+esc(s)+'</small></span></button>').join("")+'</div>';
+  const rec=entries.slice().sort((a,b)=>b.at-a.at).slice(0,3);
+  h+='<h2 class="sec">From your memory</h2>';
+  h+= rec.length ? '<div class="recent">'+rec.map(entryHTML).join("")+'</div><div class="btns"><button class="btn ghost" data-go="memory">See everything</button></div>'
+    : '<div class="empty">Nothing here yet. Start with a body check-in. It takes a minute.</div>';
+  return h;
+}
+
+/* body */
+function vBody(){
+  const d=draft("body",()=>({regions:[],symptoms:[],level:5,causes:[],other:"",started:"",note:""}));
+  const on=r=>d.regions.includes(r)?" on":"";
+  const svg='<svg viewBox="0 0 200 380" role="group" aria-label="Body map. Tap where you feel it.">'+
+    '<ellipse class="rg'+on("head")+'" data-r="head" cx="100" cy="36" rx="26" ry="30"/>'+
+    '<ellipse class="rg'+on("jaw")+'" data-r="jaw" cx="100" cy="56" rx="15" ry="8"/>'+
+    '<rect class="rg'+on("throat")+'" data-r="throat" x="90" y="68" width="20" height="18" rx="6"/>'+
+    '<ellipse class="rg'+on("shoulders")+'" data-r="shoulders" cx="60" cy="96" rx="22" ry="11"/><ellipse class="rg'+on("shoulders")+'" data-r="shoulders" cx="140" cy="96" rx="22" ry="11"/>'+
+    '<rect class="rg'+on("chest")+'" data-r="chest" x="72" y="88" width="56" height="50" rx="16"/>'+
+    '<rect class="rg'+on("stomach")+'" data-r="stomach" x="76" y="140" width="48" height="34" rx="12"/>'+
+    '<rect class="rg'+on("belly")+'" data-r="belly" x="76" y="176" width="48" height="30" rx="12"/>'+
+    '<rect class="rg'+on("hips")+'" data-r="hips" x="70" y="208" width="60" height="24" rx="12"/>'+
+    '<rect class="rg'+on("arms")+'" data-r="arms" x="34" y="108" width="18" height="88" rx="9"/><rect class="rg'+on("arms")+'" data-r="arms" x="148" y="108" width="18" height="88" rx="9"/>'+
+    '<ellipse class="rg'+on("hands")+'" data-r="hands" cx="43" cy="210" rx="11" ry="14"/><ellipse class="rg'+on("hands")+'" data-r="hands" cx="157" cy="210" rx="11" ry="14"/>'+
+    '<rect class="rg'+on("legs")+'" data-r="legs" x="74" y="234" width="24" height="112" rx="12"/><rect class="rg'+on("legs")+'" data-r="legs" x="102" y="234" width="24" height="112" rx="12"/>'+
+    '<ellipse class="rg'+on("feet")+'" data-r="feet" cx="84" cy="358" rx="15" ry="9"/><ellipse class="rg'+on("feet")+'" data-r="feet" cx="116" cy="358" rx="15" ry="9"/></svg>';
+  let h=header("body","What's happening in my body?","Tap where you feel it, then name what it feels like and what might have caused it.");
+  h+='<div class="two" style="margin-top:16px"><div class="bodyfig">'+svg+'</div><div>'+
+    '<span class="lbl" style="margin-top:0">Where</span><div class="chips">'+REGIONS.map(([k,n])=>'<button class="chip" data-act="region" data-v="'+k+'" aria-pressed="'+d.regions.includes(k)+'">'+esc(n)+'</button>').join("")+'</div>'+
+    '<span class="lbl">What it feels like</span><div class="chips">'+chips(SYMPTOMS,d.symptoms,"sym")+'</div>'+
+    '<label class="lbl" for="lvl">How strong, 0 to 10</label><div class="range"><input type="range" id="lvl" min="0" max="10" value="'+d.level+'" data-field="level"><span class="rv" id="lvlv">'+d.level+'</span></div><div class="scale"><span>Barely there</span><span>Overwhelming</span></div>'+
+    '</div></div>';
+  h+='<div class="panel"><h3>What might have caused it?</h3><div class="chips" style="margin-top:10px">'+chips(CAUSES,d.causes,"cause")+'</div>'+
+    '<input type="text" id="other" maxlength="120" placeholder="Something else? Write it here" value="'+esc(d.other)+'" data-field="other" style="margin-top:10px">'+
+    '<span class="lbl">When did it start?</span><div class="chips">'+STARTED.map(s=>'<button class="chip" data-act="started" data-v="'+esc(s)+'" aria-pressed="'+(d.started===s)+'">'+esc(s)+'</button>').join("")+'</div>'+
+    '<label class="lbl" for="bnote">Anything else I notice</label><textarea id="bnote" maxlength="2000" data-field="note" placeholder="My shoulders went up during the call. Haven’t eaten since breakfast…">'+esc(d.note)+'</textarea>'+
+    '<div class="btns"><button class="btn" data-act="saveBody"'+(d.regions.length||d.symptoms.length?'':' disabled')+'>Save to memory</button><button class="btn ghost" data-act="reset" data-v="body">Start over</button></div>'+
+    '<div id="bodyAfter">'+bodyPattern(d)+'</div></div>';
+  h+='<p class="safe">If you have chest pain, trouble breathing, fainting, or symptoms that are new, severe or don’t pass, please contact a doctor or emergency services. This is a self-awareness tool, not a diagnosis.</p>';
+  return h;
+}
+function bodyPattern(d){
+  // what you've noticed before about the same places
+  const past=entries.filter(e=>e.type==="body"&&e.regions.some(r=>d.regions.includes(r)));
+  if(!d.regions.length||past.length<2) return "";
+  const c={}; past.forEach(e=>(e.causes||[]).forEach(x=>c[x]=(c[x]||0)+1));
+  const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  return top.length?'<p class="note">You’ve felt this area '+past.length+' times before. Most often it came with: <b>'+top.map(x=>esc(x[0])).join(", ")+'</b>.</p>':"";
+}
+function suggestFor(sym,level){
+  const s=new Set(), has=x=>sym.includes(x);
+  if(has("Racing heart")||has("Shallow breath")||has("Jitters / shaky")||has("Restless")||has("Can't sit still")||level>=7){ s.add("breathe"); s.add("ground"); }
+  if(has("Tight")||has("Clenched")||has("Heavy")||has("Pain / ache")) { s.add("doodle"); s.add("joys"); }
+  if(has("Butterflies")||has("Nausea")||has("Bloated")||has("Lump in throat")) { s.add("breathe"); s.add("journal"); }
+  if(has("Tired / drained")||has("Numb / tingly")||has("Headache")) { s.add("joys"); s.add("grateful"); }
+  s.add("feel"); return [...s].slice(0,3);
+}
+const SUG_WHY = {breathe:"Long exhales tell your nervous system it’s safe",ground:"Pulls you out of the spin and into the room",doodle:"Give the tension somewhere to go",joys:"A warm bath, a stretch, a belly massage",journal:"Five minutes to get it out of your body and onto the page",grateful:"Gently shift where your attention rests",feel:"Name the emotion under the sensation"};
+
+/* feelings */
+function vFeel(){
+  const d=draft("feel",()=>({emotions:[],level:5,needs:[],note:""}));
+  let h=header("feel","What am I feeling?","Tap every word that fits. There’s no wrong answer, and more than one is normal.");
+  h+='<div class="panel">'+Object.entries(EMOTIONS).map(([g,list])=>'<div class="group"><h4>'+esc(g)+'</h4><div class="chips">'+chips(list,d.emotions,"emo")+'</div></div>').join("")+
+    '<input type="text" id="emoOther" maxlength="40" placeholder="Another word? Type and press Enter" style="margin-top:12px">'+
+    (d.emotions.length?'<p class="note">Picked: <b>'+d.emotions.map(esc).join(", ")+'</b></p>':'')+'</div>';
+  h+='<div class="panel"><label class="lbl" for="flvl" style="margin-top:0">How strong is it?</label><div class="range"><input type="range" id="flvl" min="0" max="10" value="'+d.level+'" data-field="level"><span class="rv" id="flvlv">'+d.level+'</span></div><div class="scale"><span>A whisper</span><span>A storm</span></div>'+
+    '<span class="lbl">What do I need right now?</span><div class="chips">'+chips(NEEDS,d.needs,"need")+'</div>'+
+    '<label class="lbl" for="fnote">What’s behind it?</label><textarea id="fnote" maxlength="2000" data-field="note" placeholder="I think it started when…">'+esc(d.note)+'</textarea>'+
+    '<div class="btns"><button class="btn" data-act="saveFeel"'+(d.emotions.length?'':' disabled')+'>Save to memory</button><button class="btn ghost" data-act="reset" data-v="feel">Clear</button></div></div>';
+  return h;
+}
+
+/* color mandala */
+function mandalaSVG(cols,interactive,size){
+  const cx=100,cy=100; let s='<svg viewBox="0 0 200 200"'+(size?' width="'+size+'" height="'+size+'"':'')+' role="'+(interactive?'group':'img')+'" aria-label="Mood mandala">';
+  const pet=(i,n,r1,r2,w,idx)=>{ const a=i*2*Math.PI/n-Math.PI/2, x=cx+Math.cos(a)*r1, y=cy+Math.sin(a)*r1, deg=a*180/Math.PI+90;
+    return '<ellipse class="pt" data-p="'+idx+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+w+'" ry="'+r2+'" transform="rotate('+deg.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="'+esc(cols[idx]||"#FFFFFF")+'"/>'; };
+  let idx=0;
+  for(let i=0;i<12;i++) s+=pet(i+.5,12,78,16,9,idx++);
+  for(let i=0;i<12;i++) s+=pet(i,12,62,20,11,idx++);
+  for(let i=0;i<8;i++) s+=pet(i+.5,8,38,16,10,idx++);
+  s+='<circle class="pt" data-p="'+idx+'" cx="100" cy="100" r="16" fill="'+esc(cols[idx]||"#FFFFFF")+'"/>';
+  return s+'</svg>';
+}
+const MCOUNT=33;
+function vColor(){
+  const d=draft("color",()=>({cols:[],cur:PALETTE[0],name:""}));
+  let h=header("color","Color my mood","Pick a color that matches how you feel, then tap petals to fill them. Go slow. Let it be messy.");
+  h+='<div class="two" style="margin-top:16px"><div class="mand">'+mandalaSVG(d.cols,true)+'</div><div>'+
+    '<span class="lbl" style="margin-top:0">My colors</span><div class="pal">'+PALETTE.map(c=>'<button class="sw" data-act="swatch" data-v="'+c+'" aria-pressed="'+(d.cur===c)+'" aria-label="Color '+c+'" style="background:'+c+'"></button>').join("")+
+    '<label class="sw" style="display:grid;place-items:center;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);cursor:pointer" title="Any color"><input type="color" id="anycol" value="'+esc(d.cur)+'" style="opacity:0;width:1px;height:1px;position:absolute"></label></div>'+
+    '<div class="btns"><button class="btn ghost" data-act="fillAll">Fill the rest with this color</button><button class="btn ghost" data-act="reset" data-v="color">Clear</button></div>'+
+    '<label class="lbl" for="cname">What do these colors say about how I feel?</label><textarea id="cname" maxlength="800" data-field="name" placeholder="Orange and blue: a bit fired up but trying to stay calm…">'+esc(d.name)+'</textarea>'+
+    '<div class="btns"><button class="btn" data-act="saveColor"'+(d.cols.filter(Boolean).length?'':' disabled')+'>Save to memory</button></div></div></div>';
+  return h;
+}
+
+/* breathe */
+let breathT=[];
+function vBreathe(){
+  let h=header("breathe","Breathe & meditate","A one-minute breath here, or a Louise Hay meditation in a new tab.");
+  h+='<div class="two" style="margin-top:16px"><div class="panel" style="margin-top:0;text-align:center;background:var(--t-breathe);border-color:transparent"><div class="bub" id="bub"></div><div class="bl" id="bl">In for 4, out for 6</div><p class="note" id="br" style="color:var(--ink)">6 rounds, about a minute</p><div class="btns" style="justify-content:center"><button class="btn" data-act="breath" id="bbtn">Start breathing</button></div></div>'+
+    '<div><h3 style="font-size:21px">Louise Hay</h3><div class="list" style="margin-top:10px">'+MEDS.map(m=>'<a class="link" href="'+safeUrl(m[2])+'" target="_blank" rel="noopener noreferrer" data-med="'+esc(m[0])+'"><span class="ti">'+icon("breathe")+'</span><span><b>'+esc(m[0])+'</b><small>'+esc(m[1])+'</small></span><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>').join("")+'</div></div></div>';
+  const d=draft("breathe",()=>({after:"",what:""}));
+  h+='<div class="panel"><h3>After: how do I feel now?</h3><div class="chips" style="margin-top:10px">'+chips(["Calmer","Lighter","Sleepy","Same","Still tense","Teary","Clear"],[d.after],"after")+'</div>'+
+    '<input type="text" id="bwhat" maxlength="140" data-field="what" placeholder="What did I do? e.g. Louise Hay morning affirmations" value="'+esc(d.what)+'" style="margin-top:12px">'+
+    '<div class="btns"><button class="btn" data-act="saveBreathe"'+(d.after||d.what?'':' disabled')+'>Save to memory</button></div></div>';
+  return h;
+}
+function runBreath(){
+  breathT.forEach(clearTimeout); breathT=[]; let round=0; const b=$("#bub"); if(!b) return;
+  $("#bbtn").textContent="Restart";
+  const inh=()=>{ if(!$("#bub")) return; if(++round>6) return fin(); $("#br").textContent="Round "+round+" of 6"; $("#bl").textContent="Breathe in…"; b.style.transitionDuration="4s"; b.style.transform="scale(1)"; tone([392],0,1.2,.05); breathT.push(setTimeout(exh,4000)); };
+  const exh=()=>{ if(!$("#bub")) return; $("#bl").textContent="And out, slowly…"; b.style.transitionDuration="6s"; b.style.transform="scale(.55)"; tone([294],0,1.6,.05); breathT.push(setTimeout(inh,6000)); };
+  const fin=()=>{ chime(); $("#bl").textContent="Beautiful."; $("#br").textContent="Notice your jaw, shoulders, belly. Softer?"; const dd=draft("breathe",()=>({})); if(!dd.what){ dd.what="1-minute breathing"; keepDrafts(); const w=$("#bwhat"); if(w) w.value=dd.what; const sb=document.querySelector('[data-act=saveBreathe]'); if(sb) sb.disabled=false; } };
+  $("#bl").textContent="Get comfy…"; breathT.push(setTimeout(inh,1200));
+}
+
+/* journal */
+let jt=null;
+function vJournal(){
+  const d=draft("journal",()=>({prompt:PROMPTS[0],text:"",left:300,running:false}));
+  d.running=false;
+  let h=header("journal","5-minute journal","Start the timer and keep the pen moving. Don’t edit, don’t judge.");
+  h+='<div class="timer"><span class="clock" id="clock">'+mmss(d.left)+'</span><span class="tbar"><i id="tbar" style="width:'+(100*(300-d.left)/300)+'%"></i></span><span class="btns" style="margin-top:0"><button class="btn" data-act="jstart" id="jbtn">'+(d.left<300&&d.left>0?"Resume":d.left===0?"Again":"Start 5 minutes")+'</button><button class="btn ghost" data-act="jreset">Reset</button></span></div>';
+  h+='<label class="lbl" for="jprompt">Prompt</label><select id="jprompt" data-field="prompt">'+PROMPTS.map(p=>'<option'+(p===d.prompt?' selected':'')+'>'+esc(p)+'</option>').join("")+'</select>';
+  h+='<textarea class="jt" id="jtext" maxlength="20000" data-field="text" style="margin-top:12px" placeholder="Start anywhere…">'+esc(d.text)+'</textarea><p class="note" id="jwc">'+wc(d.text)+'</p>';
+  h+='<div class="btns"><button class="btn" data-act="saveJournal"'+(d.text.trim()?'':' disabled')+'>Save to memory</button><button class="btn ghost" data-act="reset" data-v="journal">Clear page</button></div>';
+  return h;
+}
+const mmss = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const wc = t => { const n=(t.trim().match(/\S+/g)||[]).length; return n+" word"+(n===1?"":"s"); };
+function jTick(){
+  const d=D.journal; if(!d) return;
+  if(d.left<=0){ clearInterval(jt); jt=null; d.running=false; keepDrafts(); chime(); toast("Five minutes. Lovely work."); const b=$("#jbtn"); if(b) b.textContent="Again"; return; }
+  d.left--; keepDrafts(); const c=$("#clock"); if(c){ c.textContent=mmss(d.left); $("#tbar").style.width=(100*(300-d.left)/300)+"%"; }
+}
+
+/* doodle */
+let pad=null;
+function vDoodle(){
+  let h=header("doodle","Doodle it out","Scribble hard, draw shapes, press as fast as you want. Keep it, or let it go.");
+  h+='<div class="pad" id="pad" style="margin-top:16px"><canvas id="cv"></canvas></div><div class="tools">'+
+    ["#2B2B33","#E8553F","#F28C3A","#F5C842","#3FA7A0","#4F8FD6","#7B66D9","#D35FA8"].map((c,i)=>'<button class="sw" data-act="pen" data-v="'+c+'" aria-pressed="'+(i===0)+'" aria-label="Pen '+c+'" style="background:'+c+'"></button>').join("")+
+    '<button class="chip" data-act="size" data-v="4" aria-pressed="false">Thin</button><button class="chip" data-act="size" data-v="10" aria-pressed="true">Medium</button><button class="chip" data-act="size" data-v="26" aria-pressed="false">Thick</button><button class="chip" data-act="eraser" aria-pressed="false">Eraser</button></div>'+
+    '<label class="lbl" for="dnote">A word about it (optional)</label><input type="text" id="dnote" maxlength="140" placeholder="All the noise in my head">'+
+    '<div class="btns"><button class="btn" data-act="saveDoodle">Keep in memory</button><button class="btn ghost" data-act="letgo">Let it go</button><button class="btn ghost" data-act="clearPad">Clear</button></div>';
+  return h;
+}
+function initPad(){
+  const box=$("#pad"), cv=$("#cv"); if(!cv) return;
+  const ctx=cv.getContext("2d"); pad={cv,ctx,color:"#2B2B33",size:10,erase:false,drew:false};
+  const size=()=>{ const r=box.getBoundingClientRect(), dpr=window.devicePixelRatio||1; const old=pad.drew?cv.toDataURL():null;
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle="#fff"; ctx.fillRect(0,0,r.width,r.height);
+    if(old){ const im=new Image(); im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height); im.src=old; } };
+  size(); const ro=new ResizeObserver(()=>size()); ro.observe(box); pad.ro=ro;
+  let last=null;
+  const pt=e=>{ const r=cv.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top,e.pressure||.5]; };
+  cv.addEventListener("pointerdown",e=>{ cv.setPointerCapture(e.pointerId); last=pt(e); pad.drew=true; dot(last); });
+  cv.addEventListener("pointermove",e=>{ if(!last) return; const p=pt(e); line(last,p); last=p; });
+  const end=()=>{ last=null; }; cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",end);
+  function style(p){ ctx.strokeStyle=ctx.fillStyle=pad.erase?"#fff":pad.color; ctx.lineWidth=pad.size*(e2(p)); ctx.lineCap="round"; ctx.lineJoin="round"; }
+  function e2(p){ return pad.erase?2:(.6+p[2]*.8); }
+  function dot(p){ style(p); ctx.beginPath(); ctx.arc(p[0],p[1],ctx.lineWidth/2,0,Math.PI*2); ctx.fill(); }
+  function line(a,b){ style(b); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); }
+}
+function clearPad(){ if(!pad) return; const r=pad.cv.getBoundingClientRect(); pad.ctx.fillStyle="#fff"; pad.ctx.fillRect(0,0,r.width,r.height); pad.drew=false; }
+function doodleData(){ const c=document.createElement("canvas"), r=pad.cv.getBoundingClientRect(), k=Math.min(1,640/Math.max(r.width,r.height));
+  c.width=Math.round(r.width*k); c.height=Math.round(r.height*k); const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(pad.cv,0,0,c.width,c.height); return c.toDataURL("image/jpeg",.72); }
+
+/* gratitude */
+function vGrateful(){
+  const d=draft("grateful",()=>({items:Array(20).fill("")}));
+  const n=d.items.filter(x=>x.trim()).length;
+  let h=header("grateful","20 things I’m grateful for","Big or tiny. The smell of coffee counts. So does a quiet minute.");
+  h+='<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 id="gcount">'+n+' of 20</h3><span class="note" style="margin:0">'+(n>=20?"All twenty. Look at all that good.":n>=10?"Halfway there and beyond.":"Keep going, one at a time.")+'</span></div><div class="prog"><i id="gprog" style="width:'+(n*5)+'%"></i></div>'+
+    '<div class="gl">'+d.items.map((v,i)=>'<label class="gi'+(v.trim()?' ok':'')+'"><span>'+(i+1)+'</span><input type="text" maxlength="140" data-g="'+i+'" value="'+esc(v)+'" placeholder="'+(i===0?"My boys laughing at breakfast":i===1?"Warm socks":"")+'" aria-label="Grateful thing '+(i+1)+'"></label>').join("")+'</div>'+
+    '<div class="btns"><button class="btn" data-act="saveGrateful"'+(n?'':' disabled')+'>Save to memory</button><button class="btn ghost" data-act="reset" data-v="grateful">Clear list</button></div></div>';
+  const past=entries.filter(e=>e.type==="grateful").sort((a,b)=>b.at-a.at);
+  if(past.length){ const all=past.flatMap(e=>e.items); h+='<div class="panel"><h3>A thing I was grateful for before</h3><p class="bigq" style="margin-top:8px" id="gpast">'+esc(all[Math.floor(Math.random()*all.length)])+'</p><div class="btns"><button class="btn ghost" data-act="gmore">Another one</button></div></div>'; }
+  return h;
+}
+
+/* joys & rituals */
+function vJoys(){
+  const today=dayKey(Date.now()), did=new Set(entries.filter(e=>e.type==="joy"&&dayKey(e.at)===today).map(e=>e.item));
+  const custom=lsGet("myjoys",[]);
+  const card=x=>'<button class="joy'+(did.has(x)?' did':'')+'" data-act="joy" data-v="'+esc(x)+'"><b>'+esc(x)+'</b><small>'+(did.has(x)?"Did it today ✓":"I'll do this now")+'</small></button>';
+  let h=header("joys","My joys & rituals","Things that make me happy, carried over from Soul Rituals. Tap one when you do it.");
+  h+='<div class="btns"><button class="btn" data-act="pickJoy">Pick one for me</button><a class="btn ghost" href="'+RITUALS_URL+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Open Soul Rituals ↗</a></div><div id="pickOut"></div>';
+  h+='<h2 class="sec">Things that make me happy</h2><div class="jgrid">'+JOYS.concat(custom).map(card).join("")+'</div>';
+  h+='<form id="joyform" class="btns" style="flex-wrap:nowrap"><input type="text" id="joynew" maxlength="60" placeholder="Something else that makes me happy…" aria-label="Add a joy"><button class="btn" type="submit">Add</button></form>';
+  for(const [g,list] of Object.entries(RITUALS)) h+='<h2 class="sec" style="font-size:20px">'+esc(g)+'</h2><div class="jgrid">'+list.map(card).join("")+'</div>';
+  h+='<p class="note">Your checked-off history lives in Soul Rituals. Anything you tap here is saved in this app’s memory too.</p>';
+  return h;
+}
+
+/* hope quotes */
+function vHope(){
+  const d=draft("hope",()=>({pick:-1,why:""}));
+  let h=header("hope","Pick a quote about hope","Read them slowly. Pick the one that tugs at you, then write why.");
+  h+='<div class="qs">'+QUOTES.map((q,i)=>'<button class="q" data-act="quote" data-v="'+i+'" aria-pressed="'+(d.pick===i)+'"><p>'+esc(q[0])+'</p><small>'+esc(q[1])+'</small></button>').join("")+'</div>';
+  h+='<div class="panel"'+(d.pick<0?' hidden':'')+' id="whyp">'+(d.pick>=0?'<p class="bigq">'+esc(QUOTES[d.pick][0])+'</p><p class="sub">'+esc(QUOTES[d.pick][1])+'</p>':'')+
+    '<label class="lbl" for="why">Why did I pick this one?</label><textarea id="why" maxlength="3000" data-field="why" placeholder="Because right now I need to remember that…">'+esc(d.why)+'</textarea>'+
+    '<div class="btns"><button class="btn" data-act="saveHope"'+(d.why.trim()?'':' disabled')+'>Save to memory</button></div></div>';
+  const past=entries.filter(e=>e.type==="hope");
+  if(past.length){ const c={}; past.forEach(e=>c[e.quote]=(c[e.quote]||0)+1); const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+    h+='<p class="note">You’ve picked a quote '+past.length+' time'+(past.length===1?'':'s')+'. Your most chosen: “'+esc(top[0])+'”</p>'; }
+  return h;
+}
+
+/* grounding */
+const GSTEPS=[[5,"things I can see"],[4,"things I can touch"],[3,"things I can hear"],[2,"things I can smell"],[1,"thing I can taste"]];
+function vGround(){
+  const d=draft("ground",()=>({a:["","","","",""]}));
+  let h=header("ground","5-4-3-2-1 grounding","When thoughts are racing, use your senses to land back in the room.");
+  h+='<div class="panel">'+GSTEPS.map(([n,t],i)=>'<div class="step"><span class="n">'+n+'</span><div><label class="lbl" for="g'+i+'" style="margin-top:4px">'+n+' '+t+'</label><input type="text" id="g'+i+'" maxlength="200" data-gr="'+i+'" value="'+esc(d.a[i])+'" placeholder="'+["The plant, the window, my mug…","My sweater, the cool table…","Birds, the fridge, my breath","Coffee, soap","Mint"][i]+'"></div></div>').join("")+
+    '<div class="btns"><button class="btn" data-act="saveGround">Save to memory</button><button class="btn ghost" data-act="reset" data-v="ground">Clear</button></div></div>';
+  return h;
+}
+
+/* memory */
+let mf="all", mq="";
+function count(list){ const c={}; list.forEach(x=>c[x]=(c[x]||0)+1); return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6); }
+function bars(title,rows){ if(!rows.length) return ""; const m=rows[0][1]; return '<div class="panel" style="margin-top:0"><h3>'+esc(title)+'</h3><div class="bars">'+rows.map(([k,n])=>'<div class="bar"><span title="'+esc(k)+'">'+esc(k)+'</span><span class="tr"><i style="width:'+(100*n/m)+'%"></i></span><b>'+n+'</b></div>').join("")+'</div></div>'; }
+function vMemory(){
+  const body=entries.filter(e=>e.type==="body"), feel=entries.filter(e=>e.type==="feel");
+  const rn=Object.fromEntries(REGIONS);
+  let h='<div class="vh" style="--tc:var(--t-memory)"><span class="ti">'+icon("memory")+'</span><div><h1>My memory</h1><p class="sub">Everything you’ve written, felt and drawn, newest first.</p></div></div>';
+  if(body.length+feel.length>=2){
+    const wk=Date.now()-7*864e5, a=body.filter(e=>e.at>=wk), b=body.filter(e=>e.at<wk&&e.at>=wk-7*864e5);
+    const avg=l=>l.length?(l.reduce((s,e)=>s+e.level,0)/l.length):null, A=avg(a), B=avg(b);
+    h+='<h2 class="sec">Patterns</h2><p class="sub">'+(A!=null?'Body stress this week averages <b>'+A.toFixed(1)+'/10</b>'+(B!=null?(A<B?', down from ':A>B?', up from ':', same as ')+B.toFixed(1)+' the week before.':'.'):'Your patterns grow as you log.')+'</p>';
+    h+='<div class="pats">'+bars("Where stress lands",count(body.flatMap(e=>e.regions.map(r=>rn[r]||r))))+bars("How it feels",count(body.flatMap(e=>e.symptoms)))+bars("What sets it off",count(body.flatMap(e=>e.causes.concat(e.other?[e.other]:[]))))+bars("Feelings I name most",count(feel.flatMap(e=>e.emotions)))+bars("What I need most",count(feel.flatMap(e=>e.needs)))+'</div>';
+  }
+  const types=["all"].concat(Object.keys(LABEL).filter(t=>entries.some(e=>e.type===t)));
+  h+='<h2 class="sec">Every entry</h2><input type="search" id="mq" placeholder="Search my memory…" value="'+esc(mq)+'" style="margin-top:12px" aria-label="Search memory">';
+  h+='<div class="filters">'+types.map(t=>'<button class="chip" data-act="mf" data-v="'+t+'" aria-pressed="'+(mf===t)+'">'+(t==="all"?"All":esc(LABEL[t]))+'</button>').join("")+'</div>';
+  h+='<div id="mlist">'+memList()+'</div>';
+  return h;
+}
+function memList(){
+  const q=mq.trim().toLowerCase();
+  const list=entries.filter(e=>(mf==="all"||e.type===mf)&&(!q||JSON.stringify(e).toLowerCase().includes(q))).sort((a,b)=>b.at-a.at);
+  return list.length?'<div class="recent">'+list.map(entryHTML).join("")+'</div>':'<div class="empty">'+(entries.length?"Nothing matches.":"Your memory is empty for now. Every tool has a Save button.")+'</div>';
+}
+function entryHTML(e){
+  const k=ICK[e.type]||e.type, tint=TINT[e.type]||(TOOL[k]?TOOL[k][3]:"t-memory"), rn=Object.fromEntries(REGIONS);
+  const tags=l=>l&&l.length?'<div class="tags">'+l.map(x=>'<span class="tag">'+esc(x)+'</span>').join("")+'</div>':"";
+  let b="", title=LABEL[e.type]||e.type;
+  if(e.type==="body"){ b='<p><span class="lvl">'+e.level+'/10</span> '+esc(e.regions.map(r=>rn[r]||r).join(", "))+(e.started?' · '+esc(e.started):'')+'</p>'+tags(e.symptoms)+(e.causes.length||e.other?'<p class="note" style="margin-top:6px">Caused by: '+esc(e.causes.concat(e.other?[e.other]:[]).join(", "))+'</p>':'')+(e.note?'<p class="pre">'+esc(e.note)+'</p>':''); }
+  else if(e.type==="feel"){ b='<p><span class="lvl">'+e.level+'/10</span></p>'+tags(e.emotions)+(e.needs.length?'<p class="note" style="margin-top:6px">I needed: '+esc(e.needs.join(", "))+'</p>':'')+(e.note?'<p class="pre">'+esc(e.note)+'</p>':''); }
+  else if(e.type==="color"){ b='<div style="margin-top:6px">'+mandalaSVG(e.cols,false,110)+'</div>'+(e.name?'<p class="pre">'+esc(e.name)+'</p>':''); }
+  else if(e.type==="breathe"){ b='<p>'+esc(e.what||"Breathing")+(e.after?' · felt <b>'+esc(e.after.toLowerCase())+'</b> after':'')+'</p>'; }
+  else if(e.type==="journal"){ const t=e.text||""; b='<p class="note" style="margin-top:2px">'+esc(e.prompt)+' · '+wc(t)+'</p>'+(t.length>260?'<p class="pre">'+esc(t.slice(0,260))+'…</p><details><summary>Read all</summary><p class="pre">'+esc(t)+'</p></details>':'<p class="pre">'+esc(t)+'</p>'); }
+  else if(e.type==="doodle"){ b=(e.note?'<p>'+esc(e.note)+'</p>':'')+(/^data:image\/(jpeg|png);base64,/.test(e.img||"")?'<img alt="My doodle" src="'+e.img+'">':''); }
+  else if(e.type==="grateful"){ b='<p>'+e.items.length+' thing'+(e.items.length===1?'':'s')+', starting with “'+esc(e.items[0])+'”</p><details><summary>See the list</summary><ol>'+e.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></details>'; }
+  else if(e.type==="joy"){ b='<p>'+esc(e.item)+'</p>'; }
+  else if(e.type==="hope"){ b='<p class="bigq" style="font-size:24px">'+esc(e.quote)+'</p><p class="note" style="margin-top:2px">'+esc(e.by)+'</p><p class="pre"><b>Why:</b> '+esc(e.why)+'</p>'; }
+  else if(e.type==="ground"){ b=GSTEPS.map(([n,t],i)=>e.a[i]?'<p style="margin:2px 0"><b>'+n+'</b> '+esc(t)+': '+esc(e.a[i])+'</p>':'').join(""); }
+  return '<article class="ent" style="--tc:var(--'+tint+')"><span class="ti">'+icon(k)+'</span><div><div class="eh"><b>'+esc(title)+'</b><time>'+esc(fmt(e.at))+'</time></div>'+b+'<button class="del" data-act="del" data-v="'+esc(e.id)+'">Remove</button></div></article>';
+}
+
+/* ---------- render + routing ---------- */
+const VIEWS={home:vHome,body:vBody,feel:vFeel,color:vColor,breathe:vBreathe,journal:vJournal,doodle:vDoodle,grateful:vGrateful,joys:vJoys,hope:vHope,ground:vGround,memory:vMemory};
+function render(){
+  if(pad&&pad.ro){ pad.ro.disconnect(); }
+  if(route!=="breathe"){ breathT.forEach(clearTimeout); breathT=[]; }
+  if(route!=="doodle") pad=null;
+  renderBand();
+  $("#app").innerHTML=VIEWS[route]();
+  if(route==="doodle") initPad();
+}
+function go(r){ if(!VIEWS[r]) r="home"; if(jt&&r!=="journal"){ clearInterval(jt); jt=null; } route=r; render(); window.scrollTo(0,0); }
+function fromHash(){ const h=location.hash.slice(1); go(VIEWS[h]?h:"home"); }
+window.addEventListener("hashchange",fromHash);
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");
+  if(g){ const r=g.dataset.go; if(location.hash!=="#"+r) location.hash=r; else go(r); return; }
+  const med=e.target.closest("[data-med]");
+  if(med){ const d=draft("breathe",()=>({after:"",what:""})); d.what=med.dataset.med; keepDrafts(); setTimeout(render,300); return; }
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act, v=b.dataset.v;
+  const rerender=()=>{ keepDrafts(); const y=window.scrollY; render(); window.scrollTo(0,y); };
+  switch(a){
+    case "region": tog(D.body.regions,v); return rerender();
+    case "sym": tog(D.body.symptoms,v); return rerender();
+    case "cause": tog(D.body.causes,v); return rerender();
+    case "started": D.body.started=D.body.started===v?"":v; return rerender();
+    case "saveBody": { const d=D.body; saveEntry({type:"body",regions:d.regions.slice(),symptoms:d.symptoms.slice(),level:+d.level,causes:d.causes.slice(),other:d.other.trim(),started:d.started,note:d.note.trim()});
+      const sug=suggestFor(d.symptoms,+d.level); clearDraft("body"); render();
+      $("#bodyAfter").innerHTML='<p class="note" style="color:var(--ink);font-weight:700">Saved. Thank you for listening to your body. Something that might help:</p><div class="suggest">'+sug.map(k=>'<button class="sg" data-go="'+k+'" style="--tc:var(--'+TOOL[k][3]+')"><span class="ti">'+icon(k)+'</span><span><b>'+esc(TOOL[k][1])+'</b><small>'+esc(SUG_WHY[k])+'</small></span></button>').join("")+'</div>';
+      $("#bodyAfter").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    case "emo": tog(D.feel.emotions,v); return rerender();
+    case "need": tog(D.feel.needs,v); return rerender();
+    case "saveFeel": { const d=D.feel; saveEntry({type:"feel",emotions:d.emotions.slice(),level:+d.level,needs:d.needs.slice(),note:d.note.trim()}); clearDraft("feel"); toast("Feelings saved. Naming them already softens them."); return render(); }
+    case "swatch": D.color.cur=v; return rerender();
+    case "fillAll": for(let i=0;i<MCOUNT;i++) if(!D.color.cols[i]) D.color.cols[i]=D.color.cur; return rerender();
+    case "saveColor": { const d=D.color; const cols=[]; for(let i=0;i<MCOUNT;i++) cols[i]=d.cols[i]||"#FFFFFF"; saveEntry({type:"color",cols,name:d.name.trim()}); clearDraft("color"); toast("Your mood mandala is saved."); return render(); }
+    case "breath": return runBreath();
+    case "after": D.breathe.after=D.breathe.after===v?"":v; return rerender();
+    case "saveBreathe": saveEntry({type:"breathe",what:D.breathe.what.trim(),after:D.breathe.after}); clearDraft("breathe"); toast("Logged. Well done for pausing."); return render();
+    case "jstart": { const d=D.journal; if(jt){ clearInterval(jt); jt=null; b.textContent="Resume"; return; } if(d.left<=0) d.left=300; jt=setInterval(jTick,1000); b.textContent="Pause"; tone([660],0,.4,.06); const t=$("#jtext"); if(t) t.focus(); return; }
+    case "jreset": if(jt){ clearInterval(jt); jt=null; } D.journal.left=300; return rerender();
+    case "saveJournal": { const d=D.journal; if(jt){ clearInterval(jt); jt=null; } saveEntry({type:"journal",prompt:d.prompt,text:d.text,minutes:Math.round((300-d.left)/60)}); clearDraft("journal"); toast("Journal entry saved."); return render(); }
+    case "pen": if(pad){ pad.color=v; pad.erase=false; document.querySelectorAll('[data-act=pen]').forEach(x=>x.setAttribute("aria-pressed",x===b)); document.querySelector('[data-act=eraser]').setAttribute("aria-pressed","false"); } return;
+    case "size": if(pad){ pad.size=+v; document.querySelectorAll('[data-act=size]').forEach(x=>x.setAttribute("aria-pressed",x===b)); } return;
+    case "eraser": if(pad){ pad.erase=!pad.erase; b.setAttribute("aria-pressed",pad.erase); } return;
+    case "clearPad": return clearPad();
+    case "letgo": { if(!pad) return; const box=$("#pad"); box.classList.add("fade"); tone([784,659,523],.2,1,.05); setTimeout(()=>{ clearPad(); box.classList.remove("fade"); toast("Let go. Breathe out."); },1700); return; }
+    case "saveDoodle": { if(!pad||!pad.drew){ toast("Draw something first."); return; } saveEntry({type:"doodle",img:doodleData(),note:($("#dnote").value||"").trim()}); clearPad(); $("#dnote").value=""; toast("Doodle kept in your memory."); return; }
+    case "saveGrateful": { const items=D.grateful.items.map(x=>x.trim()).filter(Boolean); saveEntry({type:"grateful",items}); clearDraft("grateful"); toast(items.length+" good thing"+(items.length===1?"":"s")+" saved."); return render(); }
+    case "gmore": { const all=entries.filter(x=>x.type==="grateful").flatMap(x=>x.items); $("#gpast").textContent=all[Math.floor(Math.random()*all.length)]; return; }
+    case "joy": saveEntry({type:"joy",item:v}); toast("Enjoy it. Saved to memory."); return rerender();
+    case "pickJoy": { const all=JOYS.concat(lsGet("myjoys",[]),...Object.values(RITUALS)); const p=all[Math.floor(Math.random()*all.length)]; $("#pickOut").innerHTML='<div class="panel"><p class="sub" style="margin:0">How about…</p><p class="bigq">'+esc(p)+'</p><div class="btns"><button class="btn" data-act="joy" data-v="'+esc(p)+'">I’ll do it</button><button class="btn ghost" data-act="pickJoy">Another</button></div></div>'; return; }
+    case "quote": D.hope.pick=+v; rerender(); $("#whyp").scrollIntoView({behavior:"smooth",block:"center"}); return;
+    case "saveHope": { const d=D.hope, q=QUOTES[d.pick]; saveEntry({type:"hope",quote:q[0],by:q[1],why:d.why.trim()}); clearDraft("hope"); toast("Saved. Come back to it when you need it."); return render(); }
+    case "saveGround": { const a2=D.ground.a.map(x=>x.trim()); if(!a2.some(Boolean)){ toast("Write at least one thing you notice."); return; } saveEntry({type:"ground",a:a2}); clearDraft("ground"); toast("You’re here. Saved."); return render(); }
+    case "reset": clearDraft(v); return render();
+    case "mf": mf=v; return rerender();
+    case "del": return removeEntry(v);
+  }
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.field){ const k=route, d=D[k]; if(!d) return; d[t.dataset.field]=t.type==="range"?+t.value:t.value; keepDrafts();
+    if(t.type==="range"){ const out=$("#"+t.id+"v"); if(out) out.textContent=t.value; }
+    if(t.id==="jtext"){ $("#jwc").textContent=wc(t.value); }
+    const save=document.querySelector('[data-act^=save]');
+    if(save&&route==="journal") save.disabled=!d.text.trim();
+    if(save&&route==="hope") save.disabled=!d.why.trim();
+    if(save&&route==="breathe") save.disabled=!(d.after||d.what.trim());
+    if(save&&route==="color") save.disabled=!d.cols.filter(Boolean).length;
+    if(route==="body"&&t.dataset.field==="other"){} return; }
+  if(t.dataset.g!=null){ const d=D.grateful; d.items[+t.dataset.g]=t.value; keepDrafts(); t.parentNode.classList.toggle("ok",!!t.value.trim());
+    const n=d.items.filter(x=>x.trim()).length; $("#gcount").textContent=n+" of 20"; $("#gprog").style.width=(n*5)+"%"; document.querySelector('[data-act=saveGrateful]').disabled=!n; return; }
+  if(t.dataset.gr!=null){ D.ground.a[+t.dataset.gr]=t.value; keepDrafts(); return; }
+  if(t.id==="mq"){ mq=t.value; $("#mlist").innerHTML=memList(); return; }
+  if(t.id==="anycol"){ D.color.cur=t.value; keepDrafts(); }
+});
+document.addEventListener("change",e=>{ if(e.target.id==="anycol"){ const y=window.scrollY; render(); window.scrollTo(0,y); } });
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.id==="emoOther"){ const v=e.target.value.trim(); if(v){ if(!D.feel.emotions.includes(v)) D.feel.emotions.push(v); keepDrafts(); render(); } }
+});
+document.addEventListener("submit",e=>{
+  if(e.target.id==="joyform"){ e.preventDefault(); const v=$("#joynew").value.trim(); if(!v) return; const l=lsGet("myjoys",[]); if(!l.includes(v)) l.push(v); lsSet("myjoys",l); render(); toast("Added to my joys"); }
+});
+/* mandala petals + body regions via pointer (SVG) */
+document.addEventListener("pointerup",e=>{
+  const p=e.target.closest&&e.target.closest(".pt[data-p]");
+  if(p&&route==="color"&&p.closest(".mand")){ const d=D.color, i=+p.dataset.p; d.cols[i]=d.cols[i]===d.cur?"":d.cur; keepDrafts(); p.setAttribute("fill",d.cols[i]||"#FFFFFF"); document.querySelector('[data-act=saveColor]').disabled=!d.cols.filter(Boolean).length; return; }
+  const r=e.target.closest&&e.target.closest(".rg[data-r]");
+  if(r&&route==="body"){ tog(D.body.regions,r.dataset.r); keepDrafts(); const y=window.scrollY; render(); window.scrollTo(0,y); }
+});
+
+/* ---------- start ---------- */
+fromHash();
+connect();
+}
+</script>
+</body>
+</html>
