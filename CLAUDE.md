@@ -26,4 +26,4 @@ When naming or writing any recipe, use SEO, AI-search and marketing skills toget
 
 - Hyperrealistic food photos, all with the **same background**: a bright white kitchen with fresh herbs.
 - Model image: Canva media `MAHdXnmwlUA` (Crunchy Seed Crackers). Use it as the reference for new images.
-- Soup photo (with parsley): Canva media `MAHdX-Geis8`.
+- Soup photo (plain blended orange soup, a few parsley leaves in the center; cashews are blended in, never shown on top): Canva media `MAHdX36g1Cs`.
