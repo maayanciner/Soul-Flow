@@ -1,0 +1,27 @@
+# Soul Flow by Maayan: project notes
+
+Maayan's name is spelled **M-A-A-Y-A-N** (Maayan). Website: soulflowbymaayan.com (WordPress.com).
+
+## Maayan's Recipes
+
+- Page: "Maayan's Recipes" (WordPress page ID 695, slug `recipes`). Keep it a **draft** until Maayan says to publish.
+- Recipe list so far:
+  1. Crunchy Seed Crackers (buckwheat, chia, flax, hemp, sunflower, pumpkin, sesame, black sesame, nigella seeds, salt, tarragon, onion powder)
+
+### Naming recipes: always optimize for search
+
+When naming or writing any recipe, use SEO, AI-search and marketing skills together with the Soul Flow brand:
+
+- Lead the title with the words people actually search: main ingredients plus the dish type
+  (e.g. "Creamy Sweet Potato Butternut Squash Carrot Soup", not just "Golden Sunset Soup").
+- Add searchable benefit words where true: gluten-free, vegan, high-protein, gut-friendly, easy, healthy.
+- Put a warm, on-brand subtitle or tagline under the title (e.g. "my golden sunset soup").
+- Write so AI search (ChatGPT, Google AI Overviews) can quote it: a short summary of the recipe,
+  a clear ingredient list, numbered steps, prep/cook time, servings, and a short FAQ.
+- Use a clean URL slug with the main keywords, plus an SEO title, a meta description and Recipe schema when publishing.
+- Offer 2-3 name options with the recommended one first, and explain briefly why.
+
+### Recipe photos
+
+- Hyperrealistic food photos, all with the **same background**: a bright white kitchen with fresh herbs.
+- Model image: Canva media `MAHdXnmwlUA` (Crunchy Seed Crackers). Use it as the reference for new images.
