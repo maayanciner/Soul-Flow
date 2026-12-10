@@ -8,6 +8,7 @@ Maayan's name is spelled **M-A-A-Y-A-N** (Maayan). Website: soulflowbymaayan.com
 - Recipe list so far:
   1. Crunchy Buckwheat Seed Crackers (buckwheat, chia, flax, hemp, sunflower, pumpkin, sesame, black sesame, nigella seeds, salt, tarragon, onion powder)
   2. Creamy Vegan Sweet Potato Butternut Squash Soup (sweet potato, butternut squash, carrot, onion, cashews, nutmeg, cinnamon, ginger, turmeric, salt)
+  3. Hearty Vegan Lentil Kale Soup (lentils, kale, onions, carrots, cumin, salt, pepper; ingredient list not final)
 
 ### Naming recipes: always optimize for search
 
