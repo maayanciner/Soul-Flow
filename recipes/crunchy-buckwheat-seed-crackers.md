@@ -22,7 +22,7 @@ Crunchy, golden crackers made from buckwheat and a whole mix of seeds, flavored 
 - 2 tbsp pumpkin seeds
 - 2 tbsp sunflower seeds
 - 1 tbsp nigella seeds
-- 1 tbsp dried tarragon
+- 1/2 tbsp dried tarragon
 - 1/2 tsp turmeric
 - 1/2 tbsp Himalayan salt [CHECK: maybe 1/2 tsp]
 - Up to 4 tbsp water, added 1 tbsp at a time
