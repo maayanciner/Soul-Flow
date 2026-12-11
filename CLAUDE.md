@@ -6,7 +6,7 @@ Maayan's name is spelled **M-A-A-Y-A-N** (Maayan). Website: soulflowbymaayan.com
 
 - Page: "Anti-Inflammatory Recipes" (WordPress page ID 695, slug `anti-inflammatory-recipes`; was "Maayan's Recipes"). **Published** 2026-12-11: https://soulflowbymaayan.com/anti-inflammatory-recipes/
 - Page layout: full-width banner (cover block, crackers photo 702, dark overlay, like the other pages) holding the H1 + subtitle, "Why I Eat This Way" (Maayan's story), "Recipes" (published recipes, photo + title + "Get the recipe →" link), "Coming Soon" (photo + title).
-- In the main menu (navigation 245) as its own top-level "Recipes" item (between Podcast and Blog), with sub-links
+- In the main menu (navigation 245) as its own top-level "Recipes" item (right after Events: Experiences, Events, Recipes, Reviews, ...), with sub-links
   "Anti-Inflammatory Recipes" and each published recipe. Add every new published recipe there.
 - Homepage (page 4) has an "Anti-Inflammatory Recipes" section (group anchor `#recipes`, after "From My Healing Journey
   to Yours") with the crackers photo and a "See All Recipes" button.
