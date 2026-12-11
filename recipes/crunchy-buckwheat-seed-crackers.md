@@ -1,6 +1,6 @@
 # Crunchy Buckwheat Seed Crackers
 
-*Gluten-free, vegan, made with 9 kinds of seeds*
+*Gluten-free, vegan, made with your favorite seeds*
 
 DRAFT: items marked [CHECK] are waiting for Maayan's answer.
 
@@ -28,6 +28,8 @@ Crunchy, golden crackers made from buckwheat and a whole mix of seeds, flavored 
 - Up to 4 tbsp water, added 1 tbsp at a time
 - A little olive oil, for the baking paper
 
+*You don't need all of these seeds. Use the seeds you have or the ones you love, and swap freely. Just keep the total amount of seeds about the same.*
+
 ## Equipment
 
 - Large baking tray
@@ -46,6 +48,7 @@ Crunchy, golden crackers made from buckwheat and a whole mix of seeds, flavored 
 
 ## Tips
 
+- **Make it your own:** this recipe is flexible. Mix and match whatever seeds you have at home or like best.
 - **Store** in a glass jar or airtight container. They stay fresh for 4-5 days.
 - **Serve** on their own, or with spreads, jams or soup.
 
