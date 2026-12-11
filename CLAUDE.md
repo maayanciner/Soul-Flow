@@ -55,10 +55,13 @@ with self-compassion; slowly, slowly our taste buds adapt. Tie it to that recipe
 In the description, add a sentence naming the recipe's anti-inflammatory ingredients
 (e.g. "They're made with anti-inflammatory ingredients like turmeric and omega-3-rich chia, flax and hemp seeds.").
 
-### 4b. Nutrition Highlights (every recipe)
+### 4b. Nutrition & Health Benefits (every recipe)
 
-- H2 "Nutrition Highlights" right after the recipe card (before Tips): 4-5 bullets, bold label + one line, naming
-  which ingredient gives what (omega-3s, fiber, protein, minerals, vitamins, gluten-free).
+- H2 "Nutrition & Health Benefits" right after the recipe card (before Tips): 5-6 bullets, bold label + one line.
+  Maayan wants the HEALTH BENEFIT named, not just the nutrient: which ingredient gives what, and what it's good for
+  (e.g. omega-3s from chia/flax/hemp: important for healthy brain function; zinc in pumpkin seeds: healthy skin,
+  hair and nails; fiber: supports healthy digestion; calcium: strong bones). Use well-established benefits,
+  worded as "important for / helps keep / supports", never "cures / heals / detoxes / cleanses".
 - Maayan's ideas for the lentil kale soup: calcium from kale (absorbs well), protein from lentils soaked 8 hours,
   fiber for digestion. Say "supports healthy digestion", not "colon cleanse" (no medical claims).
 - Crackers page 707 has its section (added 2026-12-11).
