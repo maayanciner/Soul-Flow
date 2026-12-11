@@ -76,7 +76,15 @@ In the description, add a sentence naming the recipe's anti-inflammatory ingredi
 - The theme does not show the page title, so put an H1 at the top of the content.
 - Image `src` must use https://soulflowbymaayan.com/wp-content/uploads/... (not the maayanbahar-kyzcm.wordpress.com
   address the media tools return), with descriptive alt text.
-- Script tags (JSON-LD Recipe schema) are stripped on this site, so don't add them.
+- Script tags (JSON-LD Recipe schema) are stripped on this site, so don't add them by hand. Use the recipe card instead:
+- Recipe card: hosting features were activated on 2026-12-11 and the **WP Recipe Maker** plugin is installed. For each
+  recipe, create a `wprm_recipe` item (wpcom-content-items-create, post_type wprm_recipe, status publish, with a
+  top-level `recipe` object: name, summary, image_id, servings, servings_unit, prep_time, cook_time, custom_time +
+  custom_time_label, total_time, tags {course, keyword}, equipment, ingredients groups, instructions groups, notes).
+  The tool warns "params_ignored: recipe", but the plugin does save it. Then insert
+  `<!-- wp:wp-recipe-maker/recipe {"id":N} -->[wprm-recipe id="N"]<!-- /wp:wp-recipe-maker/recipe -->` before the
+  "Questions" heading, and check rendered-page-get shows the "Recipe" JSON-LD type.
+  Crackers card = wprm_recipe 731 (on page 707).
 - Then update page 695: move the recipe from "Coming Soon" to "Recipes" with its photo, linked title and "Get the recipe →".
 - Check the live page with wpcom-rendered-page-get.
 
