@@ -46,6 +46,14 @@ Crunchy, golden crackers made from buckwheat flour and a whole mix of seeds, fla
 6. **Trim, salt and bake.** Cut off the top half of the paper (the part you folded over) and sprinkle a little more Himalayan salt over the flattened dough. Slide the paper onto the tray and bake uncovered for 20 minutes, or until golden and crunchy.
 7. **Cool before cutting.** Take the crackers off the hot tray right away and let them cool completely. Then cut or break them into squares.
 
+## Nutrition Highlights
+
+- **Plant omega-3s:** chia, flax and hemp seeds are some of the richest plant sources of omega-3 fats.
+- **Fiber for digestion:** chia and flaxseeds are full of fiber, which supports healthy, regular digestion and keeps you full longer.
+- **Plant protein:** hemp, pumpkin and sunflower seeds add protein, and buckwheat contains all the essential amino acids.
+- **Minerals:** pumpkin seeds bring magnesium and zinc, and sesame seeds add calcium.
+- **Naturally gluten-free:** despite its name, buckwheat isn't wheat at all.
+
 ## Tips
 
 - **Make it your own:** this recipe is flexible. Mix and match whatever seeds you have at home or like best.

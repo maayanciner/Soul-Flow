@@ -55,6 +55,14 @@ with self-compassion; slowly, slowly our taste buds adapt. Tie it to that recipe
 In the description, add a sentence naming the recipe's anti-inflammatory ingredients
 (e.g. "They're made with anti-inflammatory ingredients like turmeric and omega-3-rich chia, flax and hemp seeds.").
 
+### 4b. Nutrition Highlights (every recipe)
+
+- H2 "Nutrition Highlights" right after the recipe card (before Tips): 4-5 bullets, bold label + one line, naming
+  which ingredient gives what (omega-3s, fiber, protein, minerals, vitamins, gluten-free).
+- Maayan's ideas for the lentil kale soup: calcium from kale (absorbs well), protein from lentils soaked 8 hours,
+  fiber for digestion. Say "supports healthy digestion", not "colon cleanse" (no medical claims).
+- Crackers page 707 has its section (added 2026-12-11).
+
 ### 5. Questions section (for Google and AI search)
 
 - Heading "Questions" (H2), then each question as its own H3 heading with the answer in a paragraph below
