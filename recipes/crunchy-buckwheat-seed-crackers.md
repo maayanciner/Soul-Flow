@@ -40,7 +40,7 @@ Crunchy, golden crackers made from buckwheat and a whole mix of seeds, flavored 
 
 1. **Preheat the oven** to 400°F (200°C).
 2. **Mix the dry ingredients.** Put the buckwheat, all the seeds, the tarragon, turmeric and salt in a bowl and mix well.
-3. **Add water slowly, 1 tablespoon at a time.** After each spoon, mix well before adding more. The wet buckwheat is what binds the crackers, so stop as soon as the buckwheat feels sticky and the seeds hold together. Less is more: too much water and the crackers won't come out crunchy.
+3. **Add water slowly, 1 tablespoon at a time.** After each spoon, mix well with your hands before adding more. Hands work better than a spoon here: they help the seeds stick together. The wet buckwheat is what binds the crackers, so stop as soon as the buckwheat feels sticky and the seeds hold together. Less is more: too much water and the crackers won't come out crunchy.
 4. **Prepare the paper.** Cut a piece of baking paper twice as long as your tray, and brush it lightly with olive oil so the crackers come off easily.
 5. **Roll it thin.** Place the dough in the middle of one half of the paper. Fold the other half over the dough, then roll it out with the rolling pin as thin as you can, about 2-4 mm (1/8 inch). The thinner it is, the crunchier the crackers.
 6. **Trim, salt and bake.** Cut off the top half of the paper (the part you folded over) and sprinkle a little more Himalayan salt over the flattened dough. Slide the paper onto the tray and bake uncovered for 20 minutes, or until golden and crunchy.
