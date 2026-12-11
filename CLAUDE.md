@@ -28,4 +28,4 @@ When naming or writing any recipe, use SEO, AI-search and marketing skills toget
 - Hyperrealistic food photos, all with the **same background**: a bright white kitchen with fresh herbs.
 - Model image: Canva media `MAHdXnmwlUA` (Crunchy Seed Crackers). Use it as the reference for new images.
 - Soup photo (plain blended orange soup, a few parsley leaves in the center; cashews are blended in, never shown on top): Canva media `MAHdX36g1Cs`.
-- Lentil soup photo: Canva media `MAHdX79GOUI`.
+- Lentil soup photo (fewer greens, tidier): Canva media `MAHdc1GpTGM`. Earlier version: `MAHdX79GOUI`. Make every photo in Canva so they stay cohesive.
