@@ -52,6 +52,24 @@ Crunchy, golden crackers made from buckwheat flour and a whole mix of seeds, fla
 - **Store** in a glass jar or airtight container. They stay fresh for 4-5 days.
 - **Serve** on their own, or with spreads, jams or soup.
 
+## Questions
+
+### Are these crackers gluten-free?
+
+Yes. Buckwheat is not wheat and has no gluten, and the recipe has no other flour. If you need them strictly gluten-free, use buckwheat flour labeled gluten-free.
+
+### Can I use different seeds?
+
+Yes. Use the seeds you have or like best, and keep the total amount of seeds about the same.
+
+### How do I make them extra crunchy?
+
+Roll the dough as thin as you can (2–4 mm), add only as much water as you need, and let the crackers cool completely before cutting.
+
+### How long do they keep?
+
+About 4–5 days in a glass jar or airtight container.
+
 ---
 
 Delicious, nutritious and healthy.
