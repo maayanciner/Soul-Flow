@@ -6,7 +6,7 @@ Maayan's name is spelled **M-A-A-Y-A-N** (Maayan). Website: soulflowbymaayan.com
 
 - Page: "Anti-Inflammatory Recipes" (WordPress page ID 695, slug `anti-inflammatory-recipes`; was "Maayan's Recipes"). Keep it a **draft** until Maayan says to publish.
 - Recipe list so far:
-  1. Crunchy Buckwheat Seed Crackers (buckwheat, chia, flax, hemp, sunflower, pumpkin, sesame, black sesame, nigella seeds, salt, tarragon, onion powder)
+  1. Crunchy Buckwheat Seed Crackers (buckwheat flour, chia, whole flax, hemp, sunflower, pumpkin, sesame, black sesame, nigella seeds, Himalayan salt, tarragon, turmeric; no onion powder). Full recipe: `recipes/crunchy-buckwheat-seed-crackers.md`
   2. Creamy Vegan Sweet Potato Butternut Squash Soup (sweet potato, butternut squash, carrot, onion, cashews, nutmeg, cinnamon, ginger, turmeric, salt)
   3. Hearty Vegan Lentil Kale Soup (green-brown lentils, kale, carrots, onion, fresh garlic, fresh parsley, turmeric, cumin, ginger, salt, pepper)
 
@@ -23,7 +23,7 @@ When naming or writing any recipe, use SEO, AI-search and marketing skills toget
 - Use a clean URL slug with the main keywords, plus an SEO title, a meta description and Recipe schema when publishing.
 - Offer 2-3 name options with the recommended one first, and explain briefly why.
 
-### Every recipe ends with this closing (always include it)
+### Every recipe ends with this closing (always include it, word for word; "Enjoy" appears only once, so no "Enjoy!" heading above it)
 
 > Delicious, nutritious and healthy.
 >
