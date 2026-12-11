@@ -15,7 +15,7 @@ Maayan's name is spelled **M-A-A-Y-A-N** (Maayan). Website: soulflowbymaayan.com
 - Recipe list so far:
   1. Crunchy Buckwheat Seed Crackers: **published**, page 707, https://soulflowbymaayan.com/anti-inflammatory-recipes/crunchy-buckwheat-seed-crackers-recipe/ . Full recipe: `recipes/crunchy-buckwheat-seed-crackers.md`
   2. Creamy Vegan Sweet Potato Butternut Squash Soup (sweet potato, butternut squash, carrot, onion, cashews, nutmeg, cinnamon, ginger, turmeric, salt). Coming soon; recipe not written yet.
-  3. Hearty Vegan Lentil Kale Soup (green-brown lentils, kale, carrots, onion, fresh garlic, fresh parsley, turmeric, cumin, ginger, salt, pepper). Coming soon; recipe not written yet.
+  3. Hearty Lentil Kale Soup with Bone Broth (Gluten-Free & Dairy-Free): NOT vegan (bone broth; vegan swap = veggie broth or water). Written; DRAFT page 753 (slug hearty-lentil-kale-soup-recipe), recipe card wprm_recipe 751. Full recipe: `recipes/hearty-lentil-kale-soup.md`. On publish: menu sub-link, move from Coming Soon on 695 (title there still says "Vegan"), media 704 alt text still says "vegan".
 
 ## Rules for EVERY recipe
 
