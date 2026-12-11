@@ -35,7 +35,8 @@ Use SEO, AI-search and marketing skills together with the Soul Flow brand:
   amounts, spelling, ingredients that don't match what she said before) and ask her before changing anything
   that affects the result.
 - Save the full recipe in `recipes/<slug>.md`.
-- Recipe page order: H1 title, photo, tagline, personal opening, description, recipe card (times, ingredients,
+- Recipe page order: H1 title, photo, tagline, "Jump to Recipe ↓" button (purple #8C7AB8 pill, href
+  `#wprm-recipe-container-<card id>`), personal opening, description, recipe card (times, ingredients,
   equipment, numbered steps, notes), Tips, Questions, closing. The recipe appears ONCE, in the card only
   (Maayan: "once is enough"); no separate written Ingredients/Equipment/Instructions sections on the page.
   The .md file in recipes/ still keeps the full written recipe.
