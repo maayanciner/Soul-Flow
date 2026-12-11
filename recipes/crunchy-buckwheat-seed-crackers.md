@@ -7,7 +7,7 @@ DRAFT: items marked [CHECK] are waiting for Maayan's answer.
 Crunchy, golden crackers made from buckwheat and a whole mix of seeds, flavored with tarragon and turmeric. No flour, no eggs, no dairy. The wet buckwheat holds everything together, and rolling the dough paper-thin makes them crunchy.
 
 - Prep time: 15 minutes
-- Bake time: 20 minutes [CHECK: oven temperature]
+- Bake time: 20 minutes at 400°F (200°C)
 - Cooling time: 15 minutes
 - Makes: 1 large baking tray
 
@@ -38,7 +38,7 @@ Crunchy, golden crackers made from buckwheat and a whole mix of seeds, flavored 
 
 ## Instructions
 
-1. **Preheat the oven** to [CHECK] °F / °C.
+1. **Preheat the oven** to 400°F (200°C).
 2. **Mix the dry ingredients.** Put the buckwheat, all the seeds, the tarragon, turmeric and salt in a bowl and mix well.
 3. **Add water slowly, 1 tablespoon at a time.** After each spoon, mix well before adding more. The wet buckwheat is what binds the crackers, so stop as soon as the buckwheat feels sticky and the seeds hold together. Less is more: too much water and the crackers won't come out crunchy.
 4. **Prepare the paper.** Cut a piece of baking paper twice as long as your tray, and brush it lightly with olive oil so the crackers come off easily.
