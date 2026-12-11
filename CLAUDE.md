@@ -23,6 +23,18 @@ When naming or writing any recipe, use SEO, AI-search and marketing skills toget
 - Use a clean URL slug with the main keywords, plus an SEO title, a meta description and Recipe schema when publishing.
 - Offer 2-3 name options with the recommended one first, and explain briefly why.
 
+### Every recipe ends with this closing (always include it)
+
+> Delicious, nutritious and healthy.
+>
+> Enjoy! Send me pictures, and if you liked the recipe, let me know and write to me below!
+
+### Writing up recipes
+
+- Maayan writes the recipe briefly; organize it neatly and check it for mistakes (missing oven temperature,
+  amounts, spelling) and ask her before changing anything that affects the result.
+- Full recipe drafts live in `recipes/<slug>.md`.
+
 ### Recipe photos
 
 - On the recipes page (draft) as a 3-column grid, photo + title each. WordPress media IDs: crackers 702, orange soup 703, lentil soup 704.
