@@ -2,6 +2,8 @@
 
 *Gluten-free, vegan, made with your favorite seeds*
 
+Healing my gut didn't happen in one day. It happened one meal at a time, with consistency, commitment and a lot of self-compassion on the days I didn't get it right. These crackers are one of the small swaps that made a big difference for me: instead of processed, store-bought crackers, I bake my own from buckwheat and a handful of seeds, with anti-inflammatory turmeric. They're simple, nourishing and so satisfying. If they're new to your taste buds, give them time. Slowly, slowly, you'll learn to love them.
+
 Crunchy, golden crackers made from buckwheat flour and a whole mix of seeds, flavored with tarragon and turmeric. No wheat, no eggs, no dairy. The wet buckwheat flour holds everything together, and rolling the dough paper-thin makes them crunchy.
 
 - Prep time: 15 minutes

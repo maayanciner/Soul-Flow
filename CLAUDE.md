@@ -26,6 +26,16 @@ When naming or writing any recipe, use SEO, AI-search and marketing skills toget
 - Use a clean URL slug with the main keywords, plus an SEO title, a meta description and Recipe schema when publishing.
 - Offer 2-3 name options with the recommended one first, and explain briefly why.
 
+### Every recipe starts with a short personal opening
+
+Before the recipe description, write a short paragraph (about 60-90 words) in Maayan's voice. Same message every time,
+said a little differently and a little better each time (never copy-paste the last one):
+consistency, commitment, nutrition, self-compassion. Her story (recipes page, "Why I Eat This Way"): mom of four
+boys, 38; yoga and meditation weren't enough on their own; clean eating improved her IBS (no more bloating), and
+removing processed food, sugar, dairy and gluten ended the brain fatigue; we all have better and worse days, keep going
+with self-compassion; slowly, slowly our taste buds adapt. Tie it to that recipe and say "anti-inflammatory" naturally.
+Personal experience only, no medical claims.
+
 ### Every recipe ends with this closing (always include it, word for word; "Enjoy" appears only once, so no "Enjoy!" heading above it)
 
 > Delicious, nutritious and healthy.
