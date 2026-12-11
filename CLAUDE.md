@@ -6,7 +6,12 @@ Maayan's name is spelled **M-A-A-Y-A-N** (Maayan). Website: soulflowbymaayan.com
 
 - Page: "Anti-Inflammatory Recipes" (WordPress page ID 695, slug `anti-inflammatory-recipes`; was "Maayan's Recipes"). **Published** 2026-12-11: https://soulflowbymaayan.com/anti-inflammatory-recipes/
 - Page layout: H1, subtitle, "Why I Eat This Way" (Maayan's story), "Recipes" (published recipes, photo + title + "Get the recipe →" link), "Coming Soon" (photo + title).
-- In the main menu (navigation 245) under Free Gifts as "Anti-Inflammatory Recipes".
+- In the main menu (navigation 245) as its own top-level "Recipes" item (between Podcast and Blog), with sub-links
+  "Anti-Inflammatory Recipes" and each published recipe. Add every new published recipe there.
+- Homepage (page 4) has an "Anti-Inflammatory Recipes" section (group anchor `#recipes`, after "From My Healing Journey
+  to Yours") with the crackers photo and a "See All Recipes" button.
+- "Vegan" only in a recipe's own name/text when that recipe is vegan. Not every recipe will be vegan, so never use it
+  in general wording (recipes page, menu, homepage, SEO for the recipes page).
 - Recipe list so far:
   1. Crunchy Buckwheat Seed Crackers: **published**, page 707, https://soulflowbymaayan.com/anti-inflammatory-recipes/crunchy-buckwheat-seed-crackers-recipe/ . Full recipe: `recipes/crunchy-buckwheat-seed-crackers.md`
   2. Creamy Vegan Sweet Potato Butternut Squash Soup (sweet potato, butternut squash, carrot, onion, cashews, nutmeg, cinnamon, ginger, turmeric, salt). Coming soon; recipe not written yet.
