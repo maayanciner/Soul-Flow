@@ -139,13 +139,13 @@ ul#items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
 .it.done{background:#fbfaf6}
 .it.done .t{text-decoration:line-through;text-decoration-color:var(--gold2);text-decoration-thickness:3px;color:#8a7593}
 .del{border:0;background:none;color:#a58bb0;font-size:15px;font-weight:700;padding:6px 8px;min-height:36px;text-decoration:underline}
-.add{margin-top:30px;background:#fff;border-radius:30px;padding:26px;border:3px dashed var(--purple)}
-.add h3{font:700 30px/1.1 Fredoka,sans-serif;color:var(--plum)}
-.add form{display:grid;gap:12px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
-.add input,.add select{font:600 20px Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:2px solid #d8cdea;background:#fbf8ff;color:var(--ink);min-height:56px;width:100%}
+.add{margin-top:24px;background:#fff;border-radius:26px;padding:20px 22px;border:3px dashed var(--purple)}
+.add h3{font:700 23px/1.1 Fredoka,sans-serif;color:var(--plum)}
+.add form{display:grid;gap:10px;margin-top:12px;grid-template-columns:minmax(0,1fr)}
+.add input,.add select{font:600 17px Nunito,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid #d8cdea;background:#fbf8ff;color:var(--ink);min-height:48px;width:100%}
 .add .row{display:flex;gap:12px;flex-wrap:wrap}
 .add .row>*{flex:1 1 200px}
-.add button{background:var(--plum);color:var(--gold);border:0;border-radius:999px;padding:16px 28px;font:700 22px Fredoka,sans-serif;min-height:56px}
+.add button{background:var(--plum);color:var(--gold);border:0;border-radius:999px;padding:12px 24px;font:700 18px Fredoka,sans-serif;min-height:48px;justify-self:start}
 .end{background:var(--plum);color:#fbeef7;text-align:center;padding:56px 20px}
 .end p{font:400 clamp(34px,6vw,56px)/1.2 'Great Vibes',cursive;color:var(--gold)}
 .end small{display:block;margin-top:10px;font:600 18px Fredoka,sans-serif}
@@ -262,9 +262,6 @@ ul#items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
       <div class="bar"><i id="fill"></i></div>
       <div class="who"><span>Who is checking?</span><button data-who="Maayan">Maayan</button><button data-who="Shmuel">Shmuel</button></div>
     </div>
-    <div class="filt" id="filt"><button data-f="all" class="on">All</button><button data-f="todo">Still to do</button><button data-f="done">Done</button></div>
-    <p id="status"></p>
-    <ul id="items"></ul>
     <div class="add">
       <h3>Add something to our list</h3>
       <form id="addf">
@@ -276,6 +273,9 @@ ul#items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
         <button type="submit">Add to our list +</button>
       </form>
     </div>
+    <div class="filt" id="filt"><button data-f="all" class="on">All</button><button data-f="todo">Still to do</button><button data-f="done">Done</button></div>
+    <p id="status"></p>
+    <ul id="items"></ul>
   </div>
 </section>
 
