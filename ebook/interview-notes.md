@@ -30,4 +30,16 @@ Main animal proteins: fish and eggs. Maybe a few chicken and beef recipes. Beef 
 - Snacks: crunchy buckwheat seed crackers (on website); homemade hummus
 - Drinks: green smoothie; blueberry smoothie
 - Sweet treats: chia pudding; date energy balls
-So far: 12 recipes named; 18 more to choose.
+- From Maayan's typical day (candidates):
+  - Breakfast plate: 2 eggs, 1/2 can tuna, cucumber, tomato, cubed baked sweet potato, lemon, salt, pepper
+  - Almond crackers (snack; check if different from the buckwheat seed crackers)
+  - Tofu with green beans (lunch, with lentil soup and cucumbers)
+  - Big coleslaw salad with cucumber, tomato and bell peppers
+  - Rice and beans
+  - Meatballs
+So far: 12 recipes named + 6 candidates = 18; about 12 more to choose.
+
+## 8. A typical day (Maayan)
+Snack: almond cracker. Breakfast: 2 eggs, 1/2 can tuna, cucumbers, tomatoes, cubed baked sweet potato, lemon, salt,
+pepper. Lunch: 2 cucumbers, lentil soup, tofu with green beans. Dinner: huge coleslaw salad with cucumber, tomatoes,
+bell peppers; rice, beans and meatballs.
