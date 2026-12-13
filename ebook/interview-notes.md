@@ -18,3 +18,6 @@ Focus: whole foods, fruits, vegetables, legumes, nuts, seeds, fish, eggs.
 Fats: olive oil, coconut oil, beef tallow.
 Sweeteners: honey, monk fruit, dates.
 Instead of gluten: buckwheat.
+
+## 5. Animal protein
+Main animal proteins: fish and eggs. Maybe a few chicken and beef recipes. Beef tallow and bone broth used in cooking.
