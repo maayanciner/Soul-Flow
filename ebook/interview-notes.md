@@ -2,3 +2,9 @@
 
 ## 1. Reader
 Women in their 30s-40s with bloating and digestive discomfort, chronic pain, and brain fatigue.
+
+## 2. The transformation (the message Maayan dreams of getting)
+"Wow, these recipes really inspired me to make dramatic changes in my eating habits. I started eating clean whole
+foods and used the recipes in the book, and in the first 3 days my stomach already started to feel a bit better. In
+the second week the brain fatigue was gone. I feel more energetic and even sleep better."
+Note: in the book and sales page, word results as Maayan's own experience and what readers may feel, not a promise.
