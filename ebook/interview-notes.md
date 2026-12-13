@@ -11,5 +11,10 @@ Note: in the book and sales page, word results as Maayan's own experience and wh
 
 ## 3. Food rules
 Out: gluten, dairy, sugar, processed/ultra-processed food, fried food, seed oils.
-Focus: whole foods, fruits, vegetables, legumes, seeds, fish, eggs.
+Focus: whole foods, fruits, vegetables, legumes, nuts, seeds, fish, eggs.
 (Recipes are not all vegan: fish and eggs are in. Only call a recipe "vegan" when it is.)
+
+## 4. Swaps
+Fats: olive oil, coconut oil, beef tallow.
+Sweeteners: honey, monk fruit, dates.
+Instead of gluten: buckwheat.
