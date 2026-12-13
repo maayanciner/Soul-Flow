@@ -29,4 +29,5 @@ Main animal proteins: fish and eggs. Maybe a few chicken and beef recipes. Beef 
 - Salads: sweet potato quinoa salad with cucumber, tomato and parsley
 - Snacks: crunchy buckwheat seed crackers (on website); homemade hummus
 - Drinks: green smoothie; blueberry smoothie
-So far: 10 recipes named; 20 more to choose.
+- Sweet treats: chia pudding; date energy balls
+So far: 12 recipes named; 18 more to choose.
