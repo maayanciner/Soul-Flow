@@ -8,3 +8,8 @@ Women in their 30s-40s with bloating and digestive discomfort, chronic pain, and
 foods and used the recipes in the book, and in the first 3 days my stomach already started to feel a bit better. In
 the second week the brain fatigue was gone. I feel more energetic and even sleep better."
 Note: in the book and sales page, word results as Maayan's own experience and what readers may feel, not a promise.
+
+## 3. Food rules
+Out: gluten, dairy, sugar, processed/ultra-processed food, fried food, seed oils.
+Focus: whole foods, fruits, vegetables, legumes, seeds, fish, eggs.
+(Recipes are not all vegan: fish and eggs are in. Only call a recipe "vegan" when it is.)
