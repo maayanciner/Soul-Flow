@@ -110,7 +110,7 @@ button{font:inherit;cursor:pointer}
 /* list */
 .list{background:linear-gradient(180deg,#fbf7ff,#f3ecfb)}
 .list h2{font:700 clamp(40px,6.6vw,66px)/1.05 Fredoka,sans-serif;color:var(--plum)}
-.tip{margin-top:18px;background:#fff;border-left:8px solid var(--gold);border-radius:20px;padding:20px 24px;font-size:20px}
+.tip{margin-top:24px;background:#fff;border-left:8px solid var(--gold);border-radius:20px;padding:20px 24px;font-size:20px}
 .tip b{font-family:Fredoka,sans-serif;color:var(--plum)}
 .panel{position:sticky;top:0;z-index:5;margin:26px -20px 0;padding:14px 20px;background:#f7f1fdee;backdrop-filter:blur(8px);border-bottom:2px solid #e6ddf5}
 .meter{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font:700 22px Fredoka,sans-serif;color:var(--plum)}
@@ -178,6 +178,33 @@ ul#items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
     <a class="go" href="#list">Go to our checklist ↓</a>
   </div>
 </header>
+
+<section class="list" id="list">
+  <div class="wrap">
+    <p class="kicker">Our shared list: tick it off together</p>
+    <h2>Let it go list</h2>
+    <div class="add">
+      <h3>Add something to our list</h3>
+      <form id="addf">
+        <input id="at" placeholder="What do we let go of? e.g. old phone chargers" maxlength="140" required aria-label="Item to let go of">
+        <div class="row">
+          <input id="an" placeholder="Note (optional)" maxlength="200" aria-label="Note">
+          <select id="ac" aria-label="Area"></select>
+        </div>
+        <button type="submit">Add to our list +</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="meter"><span id="count">Loading our list…</span><span class="pct" id="pct"></span></div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="who"><span>Who is checking?</span><button data-who="Maayan">Maayan</button><button data-who="Shmuel">Shmuel</button></div>
+    </div>
+    <div class="filt" id="filt"><button data-f="all" class="on">All</button><button data-f="todo">Still to do</button><button data-f="done">Done</button></div>
+    <p id="status"></p>
+    <ul id="items"></ul>
+    <p class="tip"><b>Gentle tip:</b> work on one drawer or one corner a day instead of a whole room. As you let go of each thing, thank it and say <b>“I make space for what’s new.”</b> It turns decluttering into a small mindfulness practice.</p>
+  </div>
+</section>
 
 <section class="what">
   <div class="wrap">
@@ -252,32 +279,6 @@ ul#items{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
   </div>
 </section>
 
-<section class="list" id="list">
-  <div class="wrap">
-    <p class="kicker">Our shared list: tick it off together</p>
-    <h2>Let it go list</h2>
-    <p class="tip"><b>Gentle tip:</b> work on one drawer or one corner a day instead of a whole room. As you let go of each thing, thank it and say <b>“I make space for what’s new.”</b> It turns decluttering into a small mindfulness practice.</p>
-    <div class="panel">
-      <div class="meter"><span id="count">Loading our list…</span><span class="pct" id="pct"></span></div>
-      <div class="bar"><i id="fill"></i></div>
-      <div class="who"><span>Who is checking?</span><button data-who="Maayan">Maayan</button><button data-who="Shmuel">Shmuel</button></div>
-    </div>
-    <div class="add">
-      <h3>Add something to our list</h3>
-      <form id="addf">
-        <input id="at" placeholder="What do we let go of? e.g. old phone chargers" maxlength="140" required aria-label="Item to let go of">
-        <div class="row">
-          <input id="an" placeholder="Note (optional)" maxlength="200" aria-label="Note">
-          <select id="ac" aria-label="Area"></select>
-        </div>
-        <button type="submit">Add to our list +</button>
-      </form>
-    </div>
-    <div class="filt" id="filt"><button data-f="all" class="on">All</button><button data-f="todo">Still to do</button><button data-f="done">Done</button></div>
-    <p id="status"></p>
-    <ul id="items"></ul>
-  </div>
-</section>
 
 <footer class="end">
   <p>I make space for what’s new</p>
