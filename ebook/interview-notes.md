@@ -21,3 +21,12 @@ Instead of gluten: buckwheat.
 
 ## 5. Animal protein
 Main animal proteins: fish and eggs. Maybe a few chicken and beef recipes. Beef tallow and bone broth used in cooking.
+
+## 6. Recipes (goal: 30)
+- Breakfast: shakshuka; spinach egg muffins
+- Soups: creamy sweet potato butternut squash soup; hearty lentil kale soup (both already on the website)
+- Mains: salmon with tomatoes, zucchini and carrots
+- Salads: sweet potato quinoa salad with cucumber, tomato and parsley
+- Snacks: crunchy buckwheat seed crackers (on website); homemade hummus
+- Drinks: green smoothie; blueberry smoothie
+So far: 10 recipes named; 20 more to choose.
