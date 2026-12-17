@@ -16,6 +16,7 @@ Maayan's name is spelled **M-A-A-Y-A-N** (Maayan). Website: soulflowbymaayan.com
   1. Crunchy Buckwheat Seed Crackers: **published**, page 707, https://soulflowbymaayan.com/anti-inflammatory-recipes/crunchy-buckwheat-seed-crackers-recipe/ . Full recipe: `recipes/crunchy-buckwheat-seed-crackers.md`
   2. Creamy Vegan Sweet Potato Butternut Squash Soup (sweet potato, butternut squash, carrot, onion, cashews, nutmeg, cinnamon, ginger, turmeric, salt). Coming soon; recipe not written yet.
   3. Hearty Lentil Kale Soup with Bone Broth (Gluten-Free & Dairy-Free): NOT vegan (bone broth; vegan swap = veggie broth or water). Written; DRAFT page 753 (slug hearty-lentil-kale-soup-recipe), recipe card wprm_recipe 751. Full recipe: `recipes/hearty-lentil-kale-soup.md`. On publish: menu sub-link, move from Coming Soon on 695 (title there still says "Vegan"), media 704 alt text still says "vegan".
+  4. Buckwheat Almond Flour Buns: NOT vegan (1 egg). Maayan's first notes (2026-12-17): almond flour, buckwheat, water, salt, fresh thyme, ground bay leaf, 1 egg, 2 tbsp chia, 2 tbsp flax; mix to a sticky dough; top with sesame seeds + a little salt; bake 350°F, 25 min. Waiting on amounts, number of buns, shaping. Photo: buns with sesame on top, Canva, same white kitchen.
 
 ## Rules for EVERY recipe
 
